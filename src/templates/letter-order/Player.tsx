@@ -25,6 +25,7 @@ import {
   GameTopBar,
   GameResultScreen,
 } from '../../components/game/GameShared';
+import { MixedArabicText } from '../../components/MixedArabicText';
 
 interface LetterOrderPlayerProps {
   items: LetterOrderItem[];
@@ -76,13 +77,6 @@ export default function LetterOrderPlayer({
 
   // Dragging state
   const [draggedCardUid, setDraggedCardUid] = useState<string | null>(null);
-
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   const ignoreHarakat = settings.letterIgnoreHarakat ?? false;
 
@@ -405,7 +399,9 @@ export default function LetterOrderPlayer({
 
           <div className="flex items-center gap-2">
             <span className="text-xs font-black text-[#0A254D]/60 uppercase tracking-wider">Arti / Petunjuk:</span>
-            <h3 className="text-xl sm:text-2xl font-black text-[#0A254D]">{currentItem.meaning || 'Susun huruf'}</h3>
+            <h3 className="text-xl sm:text-2xl font-black text-[#0A254D]">
+              <MixedArabicText text={currentItem.meaning || 'Susun huruf'} />
+            </h3>
           </div>
 
           <div className="flex items-center gap-2 pt-1">
@@ -458,16 +454,16 @@ export default function LetterOrderPlayer({
                 title={card ? 'Klik/ketuk untuk mengembalikan huruf ke daftar' : `Kotak ke-${slotIdx + 1}`}
               >
                 {/* RTL order badge */}
-                <span className="absolute top-1 right-1.5 text-[9px] font-mono text-white/80 leading-none font-bold">
+                <span className="absolute top-1 right-1.5 text-[9px] text-white/80 leading-none font-bold">
                   {slotIdx + 1}
                 </span>
 
                 {card ? (
-                  <span className={`${fontClass} text-2xl sm:text-3xl font-extrabold leading-[2.2]`}>
+                  <span lang="ar" className="font-arab text-2xl sm:text-3xl font-extrabold leading-[2.2]">
                     {card.letter}
                   </span>
                 ) : (
-                  <span className="text-[#0A254D]/25 text-base font-mono">_</span>
+                  <span className="text-[#0A254D]/25 text-base">_</span>
                 )}
               </div>
             ))}
@@ -555,8 +551,9 @@ export default function LetterOrderPlayer({
                 <button
                   type="button"
                   key={card.uid}
+                  lang="ar"
                   onClick={() => handleSelectPoolCard(card)}
-                  className={`w-14 h-16 sm:w-16 sm:h-18 bg-white hover:bg-pink-50/50 hover:border-[#FF3B8D] active:translate-y-1 border-2 border-[#0A254D]/15 text-[#0A254D] rounded-2xl shadow-[0_4px_0_rgba(10,37,77,0.08)] flex items-center justify-center cursor-pointer transition-all ${fontClass} text-2xl sm:text-3xl font-extrabold select-none leading-loose`}
+                  className="w-14 h-16 sm:w-16 sm:h-18 bg-white hover:bg-pink-50/50 hover:border-[#FF3B8D] active:translate-y-1 border-2 border-[#0A254D]/15 text-[#0A254D] rounded-2xl shadow-[0_4px_0_rgba(10,37,77,0.08)] flex items-center justify-center cursor-pointer transition-all font-arab text-2xl sm:text-3xl font-extrabold select-none leading-loose"
                   title="Klik untuk menaruh ke kotak jawaban"
                 >
                   {card.letter}

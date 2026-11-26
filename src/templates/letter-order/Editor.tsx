@@ -83,13 +83,6 @@ export default function LetterOrderEditor({
     }
   };
 
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
-
   return (
     <div className="space-y-6">
       {/* Settings Card */}
@@ -267,10 +260,11 @@ export default function LetterOrderEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     value={item.arabic}
                     onChange={(e) => updateItem(idx, { arabic: e.target.value })}
                     placeholder="كِتَابٌ"
-                    className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] ${fontClass}`}
+                    className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] font-arab"
                   />
 
                   {/* Letter split preview badge */}
@@ -281,7 +275,8 @@ export default function LetterOrderEditor({
                         {splitLetters.map((letter, lIdx) => (
                           <span
                             key={lIdx}
-                            className={`px-2 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-md text-xs font-bold ${fontClass}`}
+                            lang="ar"
+                            className="px-2 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded-md text-xs font-bold font-arab"
                           >
                             {letter}
                           </span>

@@ -3,23 +3,23 @@ import { SentenceOrderItem } from '../../types';
 export const DEFAULT_SENTENCE_ORDER_ITEMS: SentenceOrderItem[] = [
   {
     id: 'so_1',
-    sentenceArabic: 'ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ / إِلَى الْمَدْرَسَةِ ذَهَبَ أَحْمَدُ',
-    translation: 'Ahmad pergi ke sekolah',
+    sentenceArabic: 'أُحِبُّ الْقِرَاءَةَ فِي وَقْتِ الْفَرَاغِ',
+    translation: 'Aku suka membaca di waktu luang.',
   },
   {
     id: 'so_2',
-    sentenceArabic: 'يَقْرَأُ الطَّالِبُ الْكِتَابَ فِي الْمَكْتَبَةِ',
-    translation: 'Siswa itu membaca buku di perpustakaan',
+    sentenceArabic: 'أَسْبَحُ فِي الْمَسْبَحِ يَوْمَ الْجُمُعَةِ',
+    translation: 'Aku berenang di kolam renang pada hari Jumat.',
   },
   {
     id: 'so_3',
-    sentenceArabic: 'هَذَا بَيْتٌ جَمِيلٌ جِدًّا',
-    translation: 'Ini rumah yang sangat indah',
+    sentenceArabic: 'يَلْعَبُ أَخِي كُرَةَ الْقَدَمِ مَعَ أَصْدِقَائِهِ',
+    translation: 'Adikku bermain sepak bola bersama teman-temannya.',
   },
   {
     id: 'so_4',
-    sentenceArabic: 'أَنَا أَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ فِي الْفَصْلِ',
-    translation: 'Saya belajar bahasa Arab di dalam kelas',
+    sentenceArabic: 'هِوَايَتِي الرَّسْمُ',
+    translation: 'Hobiku menggambar.',
   },
 ];
 

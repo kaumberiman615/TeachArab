@@ -1,7 +1,7 @@
 import React from 'react';
 import { WheelEntry, MediaItem, ThemeConfig, DraftSettings } from '../../types';
 import { createEmptyWheelEntry, WHEEL_COLORS } from './schema';
-import { removeHarakat } from '../../utils/arabic';
+import { removeHarakat, hasArabicScript } from '../../utils/arabic';
 import {
   Plus,
   Trash2,
@@ -79,13 +79,6 @@ export default function WheelEditor({
     const current = items[index].text;
     updateItem(index, { text: removeHarakat(current) });
   };
-
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   return (
     <div className="space-y-6">
@@ -284,10 +277,13 @@ export default function WheelEditor({
                 <input
                   type="text"
                   dir="auto"
+                  lang={hasArabicScript(item.text) && !/[A-Za-z]/.test(item.text || '') ? 'ar' : undefined}
                   value={item.text}
                   onChange={(e) => updateItem(idx, { text: e.target.value })}
                   placeholder="Contoh: كَيْفَ حَالُكَ؟ atau Nama Siswa..."
-                  className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] ${fontClass}`}
+                  className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] ${
+                    hasArabicScript(item.text) && !/[A-Za-z]/.test(item.text || '') ? 'font-arab' : 'font-ui'
+                  }`}
                 />
               </div>
 

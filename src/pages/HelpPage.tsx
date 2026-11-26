@@ -30,6 +30,7 @@ import {
 import { MEDIA_LIMITS, YOUTUBE_VIDEO_RECOMMENDATION } from '../config/limits';
 import { APP_CONFIG } from '../config/appConfig';
 import OnboardingModal from '../components/OnboardingModal';
+import MixedArabicText from '../components/MixedArabicText';
 
 interface HelpPageProps {
   onNavigate: (path: string) => void;
@@ -461,8 +462,8 @@ export default function HelpPage({ onNavigate }: HelpPageProps) {
                   <strong>Pola Format:</strong> <code className="bg-stone-200/60 px-1 py-0.5 rounded text-[#0A254D]">{ex.format}</code>
                 </div>
 
-                <div className="relative bg-white border border-stone-200 rounded-xl p-2.5 font-mono text-[11px] text-[#0A254D] flex items-center justify-between gap-2 overflow-x-auto">
-                  <span className="truncate">{ex.example}</span>
+                <div className="relative bg-white border border-stone-200 rounded-xl p-2.5 text-[11px] text-[#0A254D] flex items-center justify-between gap-2 overflow-x-auto">
+                  <span className="truncate"><MixedArabicText text={ex.example} /></span>
                   <button
                     type="button"
                     onClick={() => handleCopyExample(ex.template, ex.example)}

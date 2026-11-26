@@ -26,13 +26,6 @@ export default function FlashcardEditor({
   onOpenAiAssistant,
   aiEnabled,
 }: FlashcardEditorProps) {
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
-
   const safeItems = Array.isArray(items) ? items : [];
 
   const handleAddItem = () => {
@@ -240,10 +233,11 @@ export default function FlashcardEditor({
                 <input
                   type="text"
                   dir="rtl"
+                  lang="ar"
                   value={item.arabic}
                   onChange={(e) => handleChangeField(index, 'arabic', e.target.value)}
                   placeholder="مثال: كِتَابٌ"
-                  className={`w-full px-4 py-3 text-2xl sm:text-3xl ${fontClass} border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:bg-white bg-stone-50 text-right leading-[2.2] transition-all`}
+                  className="w-full px-4 py-3 text-2xl sm:text-3xl font-arab border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:bg-white bg-stone-50 text-right leading-[2.2] transition-all"
                 />
               </div>
 

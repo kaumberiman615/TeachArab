@@ -3,6 +3,7 @@ import { TrueFalseItem, MediaItem, ThemeConfig, DraftSettings } from '../../type
 import { speakArabic, removeHarakat } from '../../utils/arabic';
 import { soundManager } from '../../utils/sound';
 import { getMediaUrl } from '../../utils/media';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   VolumeX,
@@ -64,14 +65,6 @@ export default function TrueFalsePlayer({
 
   const pointsPerQuestion = settings.tfPointsPerQuestion || 10;
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Font class
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   // Prepare questions on game start
   const startGame = () => {
@@ -270,7 +263,8 @@ export default function TrueFalsePlayer({
         {/* Arabic Statement */}
         <div
           dir="rtl"
-          className={`text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A254D] leading-[2.1] ${fontClass}`}
+          lang="ar"
+          className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0A254D] leading-[2.1] font-arab"
         >
           {statementText}
         </div>
@@ -278,7 +272,7 @@ export default function TrueFalsePlayer({
         {/* Indonesian translation */}
         {q.statementIndo && (
           <div className="text-base sm:text-lg text-[#0A254D]/70 font-semibold bg-slate-50 py-2 px-4 rounded-xl inline-block max-w-xl mx-auto">
-            "{q.statementIndo}"
+            "<MixedArabicText text={q.statementIndo} />"
           </div>
         )}
 
@@ -304,7 +298,7 @@ export default function TrueFalsePlayer({
             >
               <CheckCircle2 className="w-9 h-9 stroke-[2.5]" />
               <span className="tracking-wide">BENAR</span>
-              <span className="text-sm font-bold opacity-90 font-amiri">صَحِيح</span>
+              <span lang="ar" dir="rtl" className="text-sm font-bold opacity-90 font-arab">صَحِيح</span>
             </button>
 
             <button
@@ -314,7 +308,7 @@ export default function TrueFalsePlayer({
             >
               <XCircle className="w-9 h-9 stroke-[2.5]" />
               <span className="tracking-wide">SALAH</span>
-              <span className="text-sm font-bold opacity-90 font-amiri">خَطَأ</span>
+              <span lang="ar" dir="rtl" className="text-sm font-bold opacity-90 font-arab">خَطَأ</span>
             </button>
           </div>
         ) : (

@@ -32,13 +32,6 @@ export default function VocabPictureEditor({
   onUpdateMediaFiles,
   onOpenQuickInput,
 }: VocabPictureEditorProps) {
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
-
   const handleAddItem = () => {
     onUpdateItems([...items, createEmptyVocabItem()]);
   };
@@ -228,10 +221,11 @@ export default function VocabPictureEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     value={item.arabic}
                     onChange={(e) => handleChangeField(index, 'arabic', e.target.value)}
                     placeholder="Contoh: أَسَدٌ / سَيَّارَةٌ"
-                    className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] bg-white border-2 border-stone-300 rounded-2xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden text-right ${fontClass}`}
+                    className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] bg-white border-2 border-stone-300 rounded-2xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden text-right font-arab"
                   />
                 </div>
 

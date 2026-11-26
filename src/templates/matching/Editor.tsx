@@ -21,13 +21,6 @@ export default function MatchingEditor({
   onUpdateMediaFiles,
   onOpenQuickInput,
 }: MatchingEditorProps) {
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
-
   const handleAddItem = () => {
     onUpdateItems([...items, createEmptyMatchingPair()]);
   };
@@ -186,10 +179,11 @@ export default function MatchingEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     value={item.arabic}
                     onChange={(e) => handleChangeField(index, 'arabic', e.target.value)}
                     placeholder="مثال: بَابٌ"
-                    className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] ${fontClass} border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden bg-white text-right`}
+                    className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-arab border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden bg-white text-right"
                   />
                 </div>
 

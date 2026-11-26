@@ -3,43 +3,43 @@ import { MemoryCardPair } from '../../types';
 export const DEFAULT_MEMORY_PAIRS: MemoryCardPair[] = [
   {
     id: 'mem_1',
-    arabic: 'كِتَابٌ',
-    meaning: 'Buku',
+    arabic: 'الْهِوَايَةُ',
+    meaning: 'hobi',
   },
   {
     id: 'mem_2',
-    arabic: 'قَلَمٌ',
-    meaning: 'Pena',
+    arabic: 'الْقِرَاءَةُ',
+    meaning: 'membaca',
   },
   {
     id: 'mem_3',
-    arabic: 'بَابٌ',
-    meaning: 'Pintu',
+    arabic: 'الْكِتَابَةُ',
+    meaning: 'menulis',
   },
   {
     id: 'mem_4',
-    arabic: 'مَسْجِدٌ',
-    meaning: 'Masjid',
+    arabic: 'السِّبَاحَةُ',
+    meaning: 'berenang',
   },
   {
     id: 'mem_5',
-    arabic: 'سَيَّارَةٌ',
-    meaning: 'Mobil',
+    arabic: 'الرَّسْمُ',
+    meaning: 'menggambar',
   },
   {
     id: 'mem_6',
-    arabic: 'شَجَرَةٌ',
-    meaning: 'Pohon',
+    arabic: 'كُرَةُ الْقَدَمِ',
+    meaning: 'sepak bola',
   },
   {
     id: 'mem_7',
-    arabic: 'قَمَرٌ',
-    meaning: 'Bulan',
+    arabic: 'الطَّبْخُ',
+    meaning: 'memasak',
   },
   {
     id: 'mem_8',
-    arabic: 'بَيْتٌ',
-    meaning: 'Rumah',
+    arabic: 'السَّفَرُ',
+    meaning: 'bepergian',
   },
 ];
 

@@ -41,13 +41,6 @@ export default function WordTableEditor({
       ? settings.columns
       : PRESET_TASHRIF_COLUMNS;
 
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
-
   const setColumns = (newCols: WordTableColumn[]) => {
     if (onUpdateSettings) {
       onUpdateSettings({ ...settings, columns: newCols });
@@ -343,12 +336,13 @@ export default function WordTableEditor({
                     <input
                       type="text"
                       dir={col.isArabic ? 'rtl' : 'ltr'}
+                      lang={col.isArabic ? 'ar' : undefined}
                       value={row.values[col.id] || ''}
                       onChange={(e) => handleChangeCell(index, col.id, e.target.value)}
                       placeholder={col.isArabic ? 'تَمْرِينٌ...' : 'Teks sel...'}
                       className={`w-full bg-white border-2 border-stone-300 rounded-xl focus:border-[#0A254D] focus:outline-hidden ${
                         col.isArabic
-                          ? `text-xl sm:text-2xl leading-[2.2] px-3.5 py-2.5 font-bold text-[#0A254D] text-right ${fontClass}`
+                          ? 'text-xl sm:text-2xl leading-[2.2] px-3.5 py-2.5 font-bold text-[#0A254D] text-right font-arab'
                           : 'text-xs sm:text-sm font-semibold p-2.5 text-[#0A254D]'
                       }`}
                     />

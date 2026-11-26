@@ -19,7 +19,10 @@ import { DEFAULT_MATCHING } from './matching/schema';
 import { DEFAULT_SLIDES } from './slide/schema';
 import { DEFAULT_VOCAB_PICTURES } from './vocab-picture/schema';
 import { DEFAULT_READING_SENTENCES } from './reading/schema';
-import { DEFAULT_WORD_TABLE_ROWS, PRESET_TASHRIF_COLUMNS } from './word-table/schema';
+import {
+  DEFAULT_WORD_TABLE_ROWS,
+  PRESET_MUFRADAT_COLUMNS,
+} from './word-table/schema';
 import { DEFAULT_TRUE_FALSE } from './true-false/schema';
 import { DEFAULT_MEMORY_PAIRS } from './memory/schema';
 import { DEFAULT_WHEEL_ENTRIES } from './wheel/schema';
@@ -72,6 +75,8 @@ const FillBlankPlayer = React.lazy(() => import('./fill-blank/Player'));
 const GuessEditor = React.lazy(() => import('./guess/Editor'));
 const GuessPlayer = React.lazy(() => import('./guess/Player'));
 
+export const CURRENT_SEED_VERSION = 2;
+
 export interface TemplateDefinition {
   id: TemplateType;
   name: string;
@@ -100,10 +105,10 @@ const flashcardDefinition: TemplateDefinition = {
     'Sembunyikan Harakat/Latin',
     'Keyboard Arab Virtual',
   ],
-  createDefaultDraft: (title = 'Kosakata Bahasa Arab: Kelas & Sekolah') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Flashcard Kosakata') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Daftar mufrodat penting seputar sekolah dan peralatan kelas.',
+    description: 'Kartu kosakata inti materi Al-Hiwayah (Hobi) untuk kelas X MA. Tambahkan gambar dan audio sendiri.',
     templateType: 'flashcard',
     theme: {
       palette: 'emerald',
@@ -120,6 +125,8 @@ const flashcardDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: FlashcardEditor,
   PlayerComponent: FlashcardPlayer,
@@ -140,14 +147,14 @@ const quizDefinition: TemplateDefinition = {
     'Timer Menjawab',
     'Acak Soal & Pilihan',
   ],
-  createDefaultDraft: (title = 'Kuis Evaluasi Bahasa Arab') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Kuis Pilihan Ganda') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Latihan soal pilihan ganda pemahaman kosakata dan percakapan.',
+    description: 'Latihan soal pilihan ganda materi Al-Hiwayah (Hobi) untuk kelas X MA.',
     templateType: 'kuis',
     theme: {
       palette: 'indigo',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: false,
@@ -166,6 +173,8 @@ const quizDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: QuizEditor,
   PlayerComponent: QuizPlayer,
@@ -186,14 +195,14 @@ const matchingDefinition: TemplateDefinition = {
     'Pengaturan Acak Posisi & Ronde',
     'Mode Tim 2-4 Tim',
   ],
-  createDefaultDraft: (title = 'Game Mencocokkan: Transportasi & Ruangan') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Mencocokkan Kata') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Hubungkan mufrodat bahasa Arab dengan arti kata atau gambar yang sesuai.',
+    description: 'Game memasangkan kosakata Al-Hiwayah (Hobi) dengan artinya. Tambahkan gambar dan audio sendiri.',
     templateType: 'matching',
     theme: {
       palette: 'amber',
-      fontFamily: 'Scheherazade New',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: true,
@@ -210,6 +219,8 @@ const matchingDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: MatchingEditor,
   PlayerComponent: MatchingPlayer,
@@ -230,14 +241,14 @@ const slideDefinition: TemplateDefinition = {
     'Navigasi Keyboard & Geser HP',
     'Catatan Guru Rahasia',
   ],
-  createDefaultDraft: (title = 'Slide: Pengenalan Bahasa Arab') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Slide Materi') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Materi presentasi pembelajaran bahasa Arab untuk kelas dan proyektor.',
+    description: 'Presentasi materi Al-Hiwayah (Hobi) kelas X MA. Tambahkan gambar dan audio sendiri.',
     templateType: 'slide',
     theme: {
       palette: 'emerald',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: true,
@@ -248,6 +259,8 @@ const slideDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: SlideEditor,
   PlayerComponent: SlidePlayer,
@@ -268,10 +281,10 @@ const vocabPictureDefinition: TemplateDefinition = {
     'Teks Arab Berharakat Jelas',
     'Dukungan Gambar Ilustrasi',
   ],
-  createDefaultDraft: (title = 'Kosakata Bergambar: Hewan & Binatang') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Kosakata Bergambar') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Belajar kosakata bahasa Arab melalui gambar visual yang menarik.',
+    description: 'Kosakata inti materi Al-Hiwayah (Hobi) untuk kelas X MA. Tambahkan gambar dan audio sendiri.',
     templateType: 'vocab-picture',
     theme: {
       palette: 'teal',
@@ -288,6 +301,8 @@ const vocabPictureDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: VocabPictureEditor,
   PlayerComponent: VocabPicturePlayer,
@@ -308,14 +323,14 @@ const readingDefinition: TemplateDefinition = {
     'Audio Per Kalimat & Utuh',
     'Pengatur Ukuran Font (A-/A+)',
   ],
-  createDefaultDraft: (title = 'Qira\'ah: Kegiatan Sehari-hari Siswa') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Teks Bacaan (Qira\'ah)') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Teks bacaan qira\'ah bahasa Arab dengan pemahaman terjemah per kalimat.',
+    description: 'Teks qira\'ah berjudul هِوَايَتِي tentang hobi Ahmad dan saudaranya untuk kelas X MA. Tambahkan gambar dan audio sendiri.',
     templateType: 'reading',
     theme: {
       palette: 'indigo',
-      fontFamily: 'Scheherazade New',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: true,
@@ -326,6 +341,8 @@ const readingDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: ReadingEditor,
   PlayerComponent: ReadingPlayer,
@@ -346,26 +363,28 @@ const wordTableDefinition: TemplateDefinition = {
     'Cetak Bersih ke Kertas/PDF',
     'Kolom Kustom 2-6 Kolom',
   ],
-  createDefaultDraft: (title = 'Tashrif Fi\'il Tsulatsi Mujarrad') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Tabel & Tashrif Kata') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Tabel perubahan bentuk kata fi\'il madhi, mudhari\', amr, dan mashdar.',
+    description: 'Tabel mufradat kosakata inti materi Al-Hiwayah (Hobi) untuk kelas X MA.',
     templateType: 'word-table',
     theme: {
       palette: 'amber',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: true,
       soundEnabled: true,
     },
     settings: {
-      columns: PRESET_TASHRIF_COLUMNS,
+      columns: PRESET_MUFRADAT_COLUMNS,
     },
     items: DEFAULT_WORD_TABLE_ROWS,
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: WordTableEditor,
   PlayerComponent: WordTablePlayer,
@@ -386,14 +405,14 @@ const trueFalseDefinition: TemplateDefinition = {
     'Batas Waktu Timer per Soal',
     'Mode Kompetisi 2-4 Tim',
   ],
-  createDefaultDraft: (title = 'Benar atau Salah: Pemahaman Kosakata') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Benar atau Salah') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Latihan menentukan kebenaran pernyataan bahasa Arab secara interaktif.',
+    description: 'Latihan menentukan kebenaran pernyataan seputar materi Al-Hiwayah (Hobi) kelas X MA.',
     templateType: 'true-false',
     theme: {
       palette: 'emerald',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: true,
@@ -411,6 +430,8 @@ const trueFalseDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: TrueFalseEditor,
   PlayerComponent: TrueFalsePlayer,
@@ -431,10 +452,10 @@ const memoryDefinition: TemplateDefinition = {
     'Hitung Langkah & Catatan Waktu',
     'Mode Tim Bergiliran',
   ],
-  createDefaultDraft: (title = 'Memory Card: Mufrodat Penting') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Memory Card') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Permainan membalik kartu untuk mencocokkan kata Arab dan artinya.',
+    description: 'Permainan membalik kartu untuk mencocokkan 8 kosakata Al-Hiwayah (Hobi). Tambahkan gambar dan audio sendiri.',
     templateType: 'memory',
     theme: {
       palette: 'indigo',
@@ -455,6 +476,8 @@ const memoryDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: MemoryEditor,
   PlayerComponent: MemoryPlayer,
@@ -475,10 +498,10 @@ const wheelDefinition: TemplateDefinition = {
     'Opsi Hapus Entri Setelah Terpilih',
     'Kunci Jawaban Pop-up & Skor Tim',
   ],
-  createDefaultDraft: (title = 'Roda Acak: Tanya Jawab Arab') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Roda Acak / Spinner') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Roda putaran seru untuk memilih pertanyaan atau undian giliran siswa di kelas.',
+    description: 'Roda putar acak berisi 8 tanya jawab dan tantangan materi Al-Hiwayah (Hobi) kelas X MA.',
     templateType: 'wheel',
     theme: {
       palette: 'emerald',
@@ -500,6 +523,8 @@ const wheelDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: WheelEditor,
   PlayerComponent: WheelPlayer,
@@ -520,10 +545,10 @@ const letterOrderDefinition: TemplateDefinition = {
     'Tombol Petunjuk & Acak Ulang',
     'Mode Tim & Suara SFX',
   ],
-  createDefaultDraft: (title = 'Susun Huruf: Mufrodat Penting') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Susun Huruf') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Game menyusun kartu huruf Arab menjadi kata yang benar sesuai petunjuk arti.',
+    description: 'Game menyusun huruf Arab berharakat menjadi kata kosakata Al-Hiwayah (Hobi). Tambahkan gambar dan audio sendiri.',
     templateType: 'letter-order',
     theme: {
       palette: 'indigo',
@@ -544,6 +569,8 @@ const letterOrderDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: LetterOrderEditor,
   PlayerComponent: LetterOrderPlayer,
@@ -564,14 +591,14 @@ const sentenceOrderDefinition: TemplateDefinition = {
     'Petunjuk Arti & Audio',
     'Mode Kompetisi Tim',
   ],
-  createDefaultDraft: (title = 'Susun Kalimat: Jumlah Mufidah') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Susun Kalimat') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Latihan merangkai kata-kata Arab yang diacak menjadi kalimat berfaedah.',
+    description: 'Latihan merangkai kata bahasa Arab bertema Al-Hiwayah (Hobi) menjadi kalimat sempurna.',
     templateType: 'sentence-order',
     theme: {
       palette: 'indigo',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: false,
@@ -588,6 +615,8 @@ const sentenceOrderDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: SentenceOrderEditor,
   PlayerComponent: SentenceOrderPlayer,
@@ -608,14 +637,14 @@ const fillBlankDefinition: TemplateDefinition = {
     'Keyboard Arab Virtual & Fisik',
     'Petunjuk Huruf & Mode Tim',
   ],
-  createDefaultDraft: (title = 'Latihan Isian Singkat Bahasa Arab') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Isian Singkat & Lengkapi Kalimat') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Latihan melengkapi kalimat bahasa Arab dengan kata yang tepat.',
+    description: 'Latihan melengkapi kalimat bahasa Arab materi Al-Hiwayah (Hobi) kelas X MA.',
     templateType: 'fill-blank',
     theme: {
       palette: 'indigo',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: false,
@@ -633,6 +662,8 @@ const fillBlankDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: FillBlankEditor,
   PlayerComponent: FillBlankPlayer,
@@ -653,14 +684,14 @@ const guessDefinition: TemplateDefinition = {
     'Pilihan Ganda & Ketik Mandiri',
     'Mode Kompetisi Tim & Skor',
   ],
-  createDefaultDraft: (title = 'Game Tebak Gambar & Audio Arab') => ({
+  createDefaultDraft: (title = 'Al-Hiwayah: Tebak Gambar & Audio') => ({
     id: 'draft_' + Math.random().toString(36).substring(2, 10),
     title,
-    description: 'Tebak kosa kata bahasa Arab berdasarkan petunjuk visual atau audio.',
+    description: 'Tebak kosakata materi Al-Hiwayah (Hobi) kelas X MA. Tambahkan gambar dan audio sendiri.',
     templateType: 'guess',
     theme: {
       palette: 'emerald',
-      fontFamily: 'Noto Naskh Arabic',
+      fontFamily: 'Amiri',
       fontSize: 'large',
       showHarakat: true,
       showLatin: false,
@@ -676,6 +707,8 @@ const guessDefinition: TemplateDefinition = {
     mediaFiles: {},
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
   }),
   EditorComponent: GuessEditor,
   PlayerComponent: GuessPlayer,

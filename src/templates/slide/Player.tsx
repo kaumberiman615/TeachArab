@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { SlideItem, ThemeConfig, DraftSettings, MediaItem } from '../../types';
 import { getMediaUrl } from '../../utils/media';
 import { removeHarakat, speakArabic } from '../../utils/arabic';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   ChevronLeft,
   ChevronRight,
@@ -43,13 +44,6 @@ export default function SlidePlayer({
 
   // Safe current slide
   const currentSlide: SlideItem | undefined = items[currentIndex];
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const filterText = (text: string) => {
     if (!text) return '';
@@ -247,10 +241,10 @@ export default function SlidePlayer({
             </div>
 
             <h2
-              className={`text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-relaxed ${fontClass}`}
+              className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-relaxed font-ui"
               dir="auto"
             >
-              {filterText(currentSlide.title)}
+              <MixedArabicText text={filterText(currentSlide.title)} />
             </h2>
 
             {currentSlide.content && (
@@ -258,7 +252,7 @@ export default function SlidePlayer({
                 className="text-stone-600 text-base sm:text-xl leading-relaxed whitespace-pre-line max-w-2xl mx-auto"
                 dir="auto"
               >
-                {filterText(currentSlide.content)}
+                <MixedArabicText text={filterText(currentSlide.content)} />
               </p>
             )}
 
@@ -308,16 +302,16 @@ export default function SlidePlayer({
 
             <div className="md:col-span-7 space-y-4">
               <h2
-                className={`text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug ${fontClass}`}
+                className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug font-ui"
                 dir="auto"
               >
-                {filterText(currentSlide.title)}
+                <MixedArabicText text={filterText(currentSlide.title)} />
               </h2>
               <div
                 className="text-stone-700 text-sm sm:text-base leading-relaxed whitespace-pre-line space-y-2"
                 dir="auto"
               >
-                {filterText(currentSlide.content)}
+                <MixedArabicText text={filterText(currentSlide.content)} />
               </div>
             </div>
           </div>
@@ -328,16 +322,16 @@ export default function SlidePlayer({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-5xl mx-auto w-full">
             <div className="md:col-span-7 space-y-4 order-2 md:order-1">
               <h2
-                className={`text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug ${fontClass}`}
+                className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug font-ui"
                 dir="auto"
               >
-                {filterText(currentSlide.title)}
+                <MixedArabicText text={filterText(currentSlide.title)} />
               </h2>
               <div
                 className="text-stone-700 text-sm sm:text-base leading-relaxed whitespace-pre-line space-y-2"
                 dir="auto"
               >
-                {filterText(currentSlide.content)}
+                <MixedArabicText text={filterText(currentSlide.content)} />
               </div>
             </div>
 
@@ -370,10 +364,10 @@ export default function SlidePlayer({
         {currentSlide?.layout === 'image-full' && (
           <div className="max-w-4xl mx-auto w-full flex flex-col items-center space-y-4">
             <h2
-              className={`text-xl sm:text-2xl font-bold text-stone-900 text-center ${fontClass}`}
+              className="text-xl sm:text-2xl font-bold text-stone-900 text-center font-ui"
               dir="auto"
             >
-              {filterText(currentSlide.title)}
+              <MixedArabicText text={filterText(currentSlide.title)} />
             </h2>
 
             {imageUrl ? (
@@ -398,7 +392,7 @@ export default function SlidePlayer({
                 className="text-xs sm:text-sm text-stone-600 text-center max-w-xl mx-auto whitespace-pre-line"
                 dir="auto"
               >
-                {filterText(currentSlide.content)}
+                <MixedArabicText text={filterText(currentSlide.content)} />
               </p>
             )}
           </div>
@@ -408,17 +402,17 @@ export default function SlidePlayer({
         {(!currentSlide?.layout || currentSlide.layout === 'text-only') && (
           <div className="max-w-3xl mx-auto w-full space-y-5 my-auto">
             <h2
-              className={`text-2xl sm:text-4xl font-extrabold text-stone-900 leading-snug text-center border-b border-stone-100 pb-4 ${fontClass}`}
+              className="text-2xl sm:text-4xl font-extrabold text-stone-900 leading-snug text-center border-b border-stone-100 pb-4 font-ui"
               dir="auto"
             >
-              {filterText(currentSlide.title)}
+              <MixedArabicText text={filterText(currentSlide.title)} />
             </h2>
 
             <div
               className="text-stone-700 text-sm sm:text-lg leading-relaxed whitespace-pre-line space-y-3 bg-stone-50/50 p-6 rounded-2xl border border-stone-100"
               dir="auto"
             >
-              {filterText(currentSlide.content)}
+              <MixedArabicText text={filterText(currentSlide.content)} />
             </div>
 
             {/* Optional video below if present */}
@@ -445,7 +439,7 @@ export default function SlidePlayer({
               <span>Catatan Guru untuk Slide Ini:</span>
             </div>
             <p className="leading-relaxed whitespace-pre-line text-stone-700 font-medium">
-              {currentSlide.teacherNotes}
+              <MixedArabicText text={currentSlide.teacherNotes} />
             </p>
           </div>
           <button

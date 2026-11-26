@@ -114,13 +114,6 @@ export default function FillBlankEditor({
     updateItem(itemIndex, { answers: nextAnswers });
   };
 
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
-
   return (
     <div className="space-y-6">
       {/* Settings Bar */}
@@ -422,10 +415,11 @@ export default function FillBlankEditor({
               <input
                 type="text"
                 dir="rtl"
+                lang="ar"
                 value={item.question}
                 onChange={(e) => updateItem(idx, { question: e.target.value })}
                 placeholder="يَذْهَبُ الطَّالِبُ إِلَى ___ صَبَاحًا"
-                className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] ${fontClass}`}
+                className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] font-arab"
               />
             </div>
 
@@ -451,7 +445,7 @@ export default function FillBlankEditor({
                         : 'bg-white text-[#0A254D] border-stone-300'
                     }`}
                   >
-                    <span dir="rtl" className={fontClass}>
+                    <span dir="rtl" lang="ar" className="font-arab">
                       {ans}
                     </span>
                     {aIdx === 0 && (
@@ -477,6 +471,7 @@ export default function FillBlankEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     placeholder="Tambah alternatif..."
                     value={newAltAnswer[idx] || ''}
                     onChange={(e) => setNewAltAnswer({ ...newAltAnswer, [idx]: e.target.value })}
@@ -486,7 +481,7 @@ export default function FillBlankEditor({
                         handleAddAltAnswer(idx);
                       }
                     }}
-                    className={`px-2.5 py-1 text-sm bg-white border border-stone-300 rounded-lg focus:border-indigo-600 focus:outline-hidden ${fontClass}`}
+                    className="px-2.5 py-1 text-sm bg-white border border-stone-300 rounded-lg focus:border-indigo-600 focus:outline-hidden font-arab"
                   />
                   <button
                     type="button"

@@ -819,9 +819,10 @@ export default function AiAssistantModal({
                                 <input
                                   type="text"
                                   dir="rtl"
+                                  lang="ar"
                                   value={item.questionArabic}
                                   onChange={(e) => updatePreviewField(idx, 'questionArabic', e.target.value)}
-                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-lg font-bold font-amiri text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
+                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-lg font-bold font-arab text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
                                 />
                               </div>
 
@@ -911,9 +912,10 @@ export default function AiAssistantModal({
                                 <input
                                   type="text"
                                   dir="rtl"
+                                  lang="ar"
                                   value={item.statementArabic}
                                   onChange={(e) => updatePreviewField(idx, 'statementArabic', e.target.value)}
-                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-lg font-bold font-amiri text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
+                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-lg font-bold font-arab text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
                                 />
                               </div>
 
@@ -947,7 +949,7 @@ export default function AiAssistantModal({
                                     }`}
                                   >
                                     <Check className="w-4 h-4" />
-                                    <span>BENAR (صَحِيح)</span>
+                                    <span>BENAR (<span lang="ar" dir="rtl" className="font-arab">صَحِيح</span>)</span>
                                   </button>
                                   <button
                                     type="button"
@@ -959,7 +961,7 @@ export default function AiAssistantModal({
                                     }`}
                                   >
                                     <X className="w-4 h-4" />
-                                    <span>SALAH (خَطَأ)</span>
+                                    <span>SALAH (<span lang="ar" dir="rtl" className="font-arab">خَطَأ</span>)</span>
                                   </button>
                                 </div>
                               </div>
@@ -1006,9 +1008,10 @@ export default function AiAssistantModal({
                                 <input
                                   type="text"
                                   dir="rtl"
+                                  lang="ar"
                                   value={item.question}
                                   onChange={(e) => updatePreviewField(idx, 'question', e.target.value)}
-                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-lg font-bold font-amiri text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
+                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-lg font-bold font-arab text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
                                 />
                               </div>
 
@@ -1021,9 +1024,10 @@ export default function AiAssistantModal({
                                   <input
                                     type="text"
                                     dir="rtl"
+                                    lang="ar"
                                     value={item.answer}
                                     onChange={(e) => updatePreviewField(idx, 'answer', e.target.value)}
-                                    className="w-full px-3 py-1.5 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold font-amiri text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
+                                    className="w-full px-3 py-1.5 bg-stone-50 border border-stone-200 rounded-xl text-sm font-bold font-arab text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
                                   />
                                 </div>
 
@@ -1073,9 +1077,10 @@ export default function AiAssistantModal({
                                 <input
                                   type="text"
                                   dir="rtl"
+                                  lang="ar"
                                   value={item.arabic}
                                   onChange={(e) => updatePreviewField(idx, 'arabic', e.target.value)}
-                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xl font-bold font-amiri text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
+                                  className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xl font-bold font-arab text-[#0A254D] text-right focus:bg-white focus:border-[#0A254D] focus:outline-hidden"
                                 />
                               </div>
 

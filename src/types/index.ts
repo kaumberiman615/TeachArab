@@ -287,6 +287,8 @@ export interface Draft {
   mediaFiles: Record<string, MediaItem>;
   createdAt: number;
   updatedAt: number;
+  isSample?: boolean;
+  seedVersion?: number;
 }
 
 export interface DraftSummary {

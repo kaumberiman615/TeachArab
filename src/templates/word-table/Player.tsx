@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { WordTableRow, WordTableColumn, ThemeConfig, DraftSettings } from '../../types';
 import { removeHarakat, speakArabic } from '../../utils/arabic';
 import { PRESET_TASHRIF_COLUMNS } from './schema';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Printer,
   Eye,
@@ -35,13 +36,6 @@ export default function WordTablePlayer({
   const [hiddenColumnIds, setHiddenColumnIds] = useState<Set<string>>(new Set());
   const [revealedCellKeys, setRevealedCellKeys] = useState<Set<string>>(new Set());
   const [showHarakat, setShowHarakat] = useState(theme.showHarakat !== false);
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const filterText = (text?: string) => {
     if (!text) return '';
@@ -149,7 +143,7 @@ export default function WordTablePlayer({
                 title="Klik untuk sembunyikan/tampilkan kolom ini saat latihan menghafal"
               >
                 {isHidden ? '🙈 ' : ''}
-                {col.name}
+                <MixedArabicText text={col.name} />
               </button>
             );
           })}
@@ -210,7 +204,7 @@ export default function WordTablePlayer({
                       col.isArabic ? 'text-right' : 'text-left'
                     }`}
                   >
-                    {col.name}
+                    <MixedArabicText text={col.name} />
                   </th>
                 ))}
                 <th className="no-print py-3.5 px-4 text-xs font-black w-16 text-center">Audio</th>
@@ -244,16 +238,19 @@ export default function WordTablePlayer({
                           if (isColHidden) toggleRevealCell(cellKey);
                         }}
                         className={`py-3 px-4 text-sm ${
-                          col.isArabic ? `text-right text-base font-black ${fontClass}` : 'font-medium'
+                          col.isArabic ? 'text-right text-base font-black font-arab' : 'font-medium'
                         } ${shouldMask ? 'cursor-pointer select-none bg-amber-50/70 hover:bg-amber-100/70' : ''}`}
                         dir={col.isArabic ? 'rtl' : 'ltr'}
+                        lang={col.isArabic ? 'ar' : undefined}
                       >
                         {shouldMask ? (
                           <span className="inline-flex items-center gap-1 text-xs text-playful-navy font-black bg-playful-yellow/80 border border-playful-navy/30 px-2.5 py-1 rounded-full shadow-2xs">
                             <span>❓ Klik buka</span>
                           </span>
-                        ) : (
+                        ) : col.isArabic ? (
                           <span>{filterText(rawVal)}</span>
+                        ) : (
+                          <MixedArabicText text={filterText(rawVal)} />
                         )}
                       </td>
                     );

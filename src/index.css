@@ -31,13 +31,14 @@
   --color-materi-soft: #E0F7FA;
   --color-game-accent: #FF3B8D;
   --color-game-soft: #FCE7F3;
+
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-arab: 'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', serif;
 }
 
 :root {
   --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-amiri: 'Amiri', serif;
-  --font-noto: 'Noto Naskh Arabic', sans-serif;
-  --font-scheherazade: 'Scheherazade New', serif;
+  --font-arab: 'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', serif;
 
   /* Design Tokens for Playful Theme */
   --bubble-yellow: #FED034;
@@ -53,11 +54,25 @@
 }
 
 @layer base {
+  html,
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-ui);
     color: #0A254D;
     background-color: #FAFCFC;
     overflow-x: hidden;
+  }
+
+  button,
+  input,
+  textarea,
+  select,
+  code,
+  pre {
+    font-family: inherit;
+  }
+
+  [lang="ar"] {
+    font-family: var(--font-arab);
   }
 
   /* Accessibility: Keyboard focus indicator */
@@ -67,21 +82,9 @@
   }
 }
 
-/* Arabic typography utilities - Untouched and pristine */
-.font-amiri {
-  font-family: 'Amiri', serif;
-}
-
-.font-noto {
-  font-family: 'Noto Naskh Arabic', sans-serif;
-}
-
-.font-scheherazade {
-  font-family: 'Scheherazade New', serif;
-}
-
 /* Ensure harakat / diacritics are not clipped */
 .arabic-text {
+  font-family: var(--font-arab);
   line-height: 2.1 !important;
   padding-top: 0.15em;
   padding-bottom: 0.15em;

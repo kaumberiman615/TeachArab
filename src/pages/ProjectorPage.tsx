@@ -5,6 +5,7 @@ import { getTemplateOrNull } from '../templates/registry';
 import ExportModal from '../components/ExportModal';
 import { LogoIcon } from '../components/Logo';
 import ErrorBoundary from '../components/ErrorBoundary';
+import { resolveArabicFontFamily } from '../utils/arabic';
 import {
   ArrowLeft,
   Maximize2,
@@ -98,7 +99,10 @@ export default function ProjectorPage({ draftId, onNavigate }: ProjectorPageProp
   const PlayerComponent = templateDef.PlayerComponent;
 
   return (
-    <div className="min-h-screen bg-stone-100 flex flex-col text-navy-deep">
+    <div
+      className="min-h-screen bg-stone-100 flex flex-col text-navy-deep"
+      style={{ '--font-arab': resolveArabicFontFamily(draft.theme?.fontFamily) } as React.CSSProperties}
+    >
       {/* Classroom Projector Header */}
       <header className="bg-white/95 backdrop-blur-md border-b-2 border-stone-200 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 sticky top-0 z-40 shadow-xs">
         <div className="flex items-center gap-3">

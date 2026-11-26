@@ -17,6 +17,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
+import { hasArabicScript } from '../../utils/arabic';
 
 interface SlideEditorProps {
   items: SlideItem[];
@@ -36,13 +37,6 @@ export default function SlideEditor({
   onOpenQuickInput,
 }: SlideEditorProps) {
   const [expandedIndex, setExpandedIndex] = useState<number>(0);
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const handleAddItem = () => {
     const newItem = createEmptySlideItem();
@@ -260,10 +254,13 @@ export default function SlideEditor({
                     <input
                       type="text"
                       dir="auto"
+                      lang={hasArabicScript(slide.title) && !/[A-Za-z]/.test(slide.title || '') ? 'ar' : undefined}
                       value={slide.title}
                       onChange={(e) => handleChangeField(index, 'title', e.target.value)}
                       placeholder="Contoh: مَرْحَبًا بِكُمْ / Mengenal Kosakata"
-                      className={`w-full p-3 bg-white border-2 border-stone-300 rounded-xl text-lg font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden ${fontClass}`}
+                      className={`w-full p-3 bg-white border-2 border-stone-300 rounded-xl text-lg font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden ${
+                        hasArabicScript(slide.title) && !/[A-Za-z]/.test(slide.title || '') ? 'font-arab' : 'font-ui'
+                      }`}
                     />
                   </div>
 
@@ -275,10 +272,13 @@ export default function SlideEditor({
                     <textarea
                       rows={5}
                       dir="auto"
+                      lang={hasArabicScript(slide.content) && !/[A-Za-z]/.test(slide.content || '') ? 'ar' : undefined}
                       value={slide.content}
                       onChange={(e) => handleChangeField(index, 'content', e.target.value)}
                       placeholder="Tuliskan materi pelajaran, poin-poin penjelasan, atau teks Arab..."
-                      className={`w-full px-4 py-3 bg-white border-2 border-stone-300 rounded-2xl text-2xl sm:text-3xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden leading-[2.2] resize-y ${fontClass}`}
+                      className={`w-full px-4 py-3 bg-white border-2 border-stone-300 rounded-2xl text-2xl sm:text-3xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden leading-[2.2] resize-y ${
+                        hasArabicScript(slide.content) && !/[A-Za-z]/.test(slide.content || '') ? 'font-arab' : 'font-ui'
+                      }`}
                     />
                   </div>
 

@@ -4,6 +4,7 @@ import { normalizeArabicText, speakArabic, removeHarakat } from '../../utils/ara
 import { soundManager } from '../../utils/sound';
 import { getMediaUrl } from '../../utils/media';
 import ArabicKeyboard from '../../components/ArabicKeyboard';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   VolumeX,
@@ -67,13 +68,6 @@ export default function FillBlankPlayer({
   const teamNames = settings.teamNames || ['Tim Merah', 'Tim Biru', 'Tim Hijau', 'Tim Kuning'].slice(0, teamCount);
   const [currentTeam, setCurrentTeam] = useState(0);
   const [teamScores, setTeamScores] = useState<number[]>(Array(teamCount).fill(0));
-
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   const currentItem = (runtimeItems && runtimeItems[currentIndex]) || (items && items[0]) || null;
 
@@ -232,17 +226,17 @@ export default function FillBlankPlayer({
 
     if (parts.length === 1) {
       return (
-        <span className={`${fontClass} text-2xl sm:text-3xl font-bold text-stone-900 leading-relaxed`}>
+        <span lang="ar" dir="rtl" className="font-arab text-2xl sm:text-3xl font-bold text-stone-900 leading-relaxed">
           {currentItem.question}
         </span>
       );
     }
 
     return (
-      <div dir="rtl" className="flex items-center justify-center gap-2 flex-wrap text-2xl sm:text-3xl font-bold leading-relaxed">
-        <span className={`${fontClass} text-stone-900`}>{parts[0]}</span>
+      <div dir="rtl" lang="ar" className="flex items-center justify-center gap-2 flex-wrap text-2xl sm:text-3xl font-bold leading-relaxed">
+        <span className="font-arab text-stone-900">{parts[0]}</span>
         <span
-          className={`inline-block px-3 py-1 rounded-xl border-2 transition-all min-w-[100px] text-center ${fontClass} ${
+          className={`inline-block px-3 py-1 rounded-xl border-2 transition-all min-w-[100px] text-center font-arab ${
             userAnswer.trim()
               ? isEvaluated
                 ? isCorrect
@@ -254,7 +248,7 @@ export default function FillBlankPlayer({
         >
           {userAnswer.trim() || '......'}
         </span>
-        {parts[1] && <span className={`${fontClass} text-stone-900`}>{parts[1]}</span>}
+        {parts[1] && <span className="font-arab text-stone-900">{parts[1]}</span>}
       </div>
     );
   };
@@ -374,6 +368,7 @@ export default function FillBlankPlayer({
               ref={inputRef}
               type="text"
               dir="rtl"
+              lang="ar"
               value={userAnswer}
               onChange={(e) => {
                 setUserAnswer(e.target.value);
@@ -387,7 +382,7 @@ export default function FillBlankPlayer({
                 }
               }}
               placeholder="Ketik jawaban Arab di sini..."
-              className={`w-full py-4 px-5 text-2xl sm:text-3xl font-extrabold bg-slate-50 border-2 rounded-2xl focus:bg-white focus:outline-hidden transition-all text-center ${fontClass} leading-[2.2] ${
+              className={`w-full py-4 px-5 text-2xl sm:text-3xl font-extrabold bg-slate-50 border-2 rounded-2xl focus:bg-white focus:outline-hidden transition-all text-center font-arab leading-[2.2] ${
                 isEvaluated
                   ? isCorrect
                     ? 'border-emerald-500 bg-emerald-50/50 text-emerald-950 shadow-[0_4px_0_#10B981]'
@@ -420,7 +415,7 @@ export default function FillBlankPlayer({
             }`}
           >
             {isCorrect ? <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" /> : <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
-            <span>{feedbackMessage}</span>
+            <span><MixedArabicText text={feedbackMessage} /></span>
           </div>
         )}
 
@@ -428,7 +423,7 @@ export default function FillBlankPlayer({
         {isEvaluated && currentItem.explanation && (
           <div className="w-full max-w-xl p-3.5 bg-slate-50 border border-[#0A254D]/15 rounded-2xl text-left text-xs text-[#0A254D] leading-relaxed">
             <span className="font-black text-[#0A254D] block mb-0.5">Penjelasan:</span>
-            {currentItem.explanation}
+            <MixedArabicText text={currentItem.explanation} />
           </div>
         )}
 

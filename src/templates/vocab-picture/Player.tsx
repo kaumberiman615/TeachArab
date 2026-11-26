@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { VocabPictureItem, ThemeConfig, DraftSettings, MediaItem } from '../../types';
 import { getMediaUrl } from '../../utils/media';
 import { removeHarakat, speakArabic } from '../../utils/arabic';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   VolumeX,
@@ -34,13 +35,6 @@ export default function VocabPicturePlayer({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeSpeakingId, setActiveSpeakingId] = useState<string | null>(null);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const filterText = (text: string) => {
     if (!text) return '';
@@ -197,8 +191,9 @@ export default function VocabPicturePlayer({
 
             {/* Arabic Word */}
             <div
-              className={`text-4xl sm:text-6xl font-black text-playful-navy mb-2 leading-relaxed ${fontClass}`}
+              className="text-4xl sm:text-6xl font-black text-playful-navy mb-2 leading-relaxed font-arab"
               dir="rtl"
+              lang="ar"
             >
               {filterText(currentItem.arabic)}
             </div>
@@ -212,7 +207,7 @@ export default function VocabPicturePlayer({
 
             {/* Indonesian Meaning */}
             <div className="text-2xl sm:text-3xl font-black text-playful-navy mt-2">
-              {currentItem.meaning}
+              <MixedArabicText text={currentItem.meaning} />
             </div>
 
             <div className="no-print mt-4 text-xs text-stone-400 font-bold">
@@ -300,8 +295,9 @@ export default function VocabPicturePlayer({
                 {/* Text Block */}
                 <div className="space-y-1">
                   <div
-                    className={`text-2xl sm:text-3xl font-black text-playful-navy leading-snug ${fontClass}`}
+                    className="text-2xl sm:text-3xl font-black text-playful-navy leading-snug font-arab"
                     dir="rtl"
+                    lang="ar"
                   >
                     {filterText(item.arabic)}
                   </div>
@@ -311,7 +307,7 @@ export default function VocabPicturePlayer({
                   )}
 
                   <div className="text-sm font-black text-stone-800 truncate">
-                    {item.meaning}
+                    <MixedArabicText text={item.meaning} />
                   </div>
                 </div>
 

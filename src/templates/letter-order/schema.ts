@@ -3,28 +3,28 @@ import { LetterOrderItem } from '../../types';
 export const DEFAULT_LETTER_ORDER_ITEMS: LetterOrderItem[] = [
   {
     id: 'lo_1',
-    arabic: 'كِتَابٌ',
-    meaning: 'Buku',
+    arabic: 'قِرَاءَةٌ',
+    meaning: 'membaca',
   },
   {
     id: 'lo_2',
-    arabic: 'قَلَمٌ',
-    meaning: 'Pena / Pulpen',
+    arabic: 'سِبَاحَةٌ',
+    meaning: 'berenang',
   },
   {
     id: 'lo_3',
-    arabic: 'مَدْرَسَةٌ',
-    meaning: 'Sekolah',
+    arabic: 'رَسْمٌ',
+    meaning: 'menggambar',
   },
   {
     id: 'lo_4',
-    arabic: 'بَابٌ',
-    meaning: 'Pintu',
+    arabic: 'طَبْخٌ',
+    meaning: 'memasak',
   },
   {
     id: 'lo_5',
-    arabic: 'سَيَّارَةٌ',
-    meaning: 'Mobil',
+    arabic: 'سَفَرٌ',
+    meaning: 'bepergian',
   },
 ];
 

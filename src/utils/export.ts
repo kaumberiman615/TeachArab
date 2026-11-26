@@ -56,6 +56,13 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
 
   const safeTitle = sanitizeText(draft.title || 'Materi Bahasa Arab');
   const safeDesc = sanitizeText(draft.description || '');
+  const offlineUiFont = "'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+  const offlineArabicFont =
+    draft.theme?.fontFamily === 'Noto Naskh Arabic'
+      ? "'Noto Naskh Arabic', 'Amiri', 'Segoe UI Arabic', 'Tahoma', serif"
+      : draft.theme?.fontFamily === 'Scheherazade New'
+      ? "'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif"
+      : "'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', 'Traditional Arabic', serif";
 
   return `<!DOCTYPE html>
 <html lang="id">
@@ -65,9 +72,15 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
   <title>${safeTitle} - Teach Arab Offline</title>
   <!-- 100% Self-Contained Offline: No external font/CDN requests -->
   <style>
+    :root {
+      --font-ui: ${offlineUiFont};
+      --font-arab: ${offlineArabicFont};
+    }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font-ui);
+    }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
       background-color: #fefce8;
       background-image: radial-gradient(#FED034 1.5px, transparent 1.5px);
       background-size: 24px 24px;
@@ -76,11 +89,17 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
       display: flex;
       flex-direction: column;
     }
-    /* Robust Offline Arabic Font Stack Fallback */
-    .font-amiri { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Scheherazade', 'Al Bayan', 'Geeza Pro', serif; }
-    .font-noto { font-family: 'Noto Naskh Arabic', 'Segoe UI Arabic', 'Tahoma', 'Arial', sans-serif; }
-    .font-scheherazade { font-family: 'Scheherazade New', 'Scheherazade', 'Traditional Arabic', serif; }
+    button, input, textarea, select, code, pre {
+      font-family: inherit;
+    }
+    .font-ui {
+      font-family: var(--font-ui);
+    }
+    .font-arab, [lang="ar"] {
+      font-family: var(--font-arab);
+    }
     .arabic-text {
+      font-family: var(--font-arab);
       direction: rtl;
       unicode-bidi: isolate;
       line-height: 2.1 !important;
@@ -692,7 +711,30 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
       let soundMuted = false;
       let showHarakat = data.theme?.showHarakat !== false;
       let showLatin = data.theme?.showLatin !== false;
-      const fontClass = data.theme?.fontFamily === 'Noto Naskh Arabic' ? 'font-noto' : (data.theme?.fontFamily === 'Scheherazade New' ? 'font-scheherazade' : 'font-amiri');
+
+      // Arabic & mixed-script helpers
+      const ARABIC_REGEX = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]/;
+      const ARABIC_SEG_REGEX = /([\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+(?:\\s+[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]+)*)/g;
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+      function formatMixedArabicHtml(text) {
+        if (!text) return '';
+        const str = String(text);
+        if (!ARABIC_REGEX.test(str)) return escapeHtml(str);
+        return str.split(ARABIC_SEG_REGEX).filter(Boolean).map(function(part) {
+          if (ARABIC_REGEX.test(part)) {
+            return '<span lang="ar" dir="rtl" class="font-arab">' + escapeHtml(part) + '</span>';
+          }
+          return escapeHtml(part);
+        }).join('');
+      }
 
       // Harakat regex
       const HARAKAT_REGEX = /[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g;
@@ -813,10 +855,10 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 <div class="flashcard-face">
                   <div style="font-size:0.875rem; color:#78716c; margin-bottom:1rem;">Ketuk untuk melihat arti ↺</div>
                   \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:140px; border-radius:0.5rem; margin-bottom:1rem; object-fit:contain;" />\` : ''}
-                  <div class="arabic-text \${fontClass}" style="font-size:2.8rem; font-weight:700; color:#047857;">
-                    \${filterHarakat(item.arabic)}
+                  <div lang="ar" class="arabic-text font-arab" style="font-size:2.8rem; font-weight:700; color:#047857;">
+                    \${escapeHtml(filterHarakat(item.arabic))}
                   </div>
-                  \${showLatin && item.latin ? \`<div style="font-size:1.1rem; color:#57534e; margin-top:0.75rem; font-style:italic;">\${item.latin}</div>\` : ''}
+                  \${showLatin && item.latin ? \`<div style="font-size:1.1rem; color:#57534e; margin-top:0.75rem; font-style:italic;">\${escapeHtml(item.latin)}</div>\` : ''}
                   <div style="margin-top:1.5rem; display:flex; gap:0.5rem;">
                     <button class="btn btn-outline" id="btn-speak" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="event.stopPropagation();">
                       🔊 Bacakan
@@ -827,10 +869,10 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 <!-- Back (Meaning) -->
                 <div class="flashcard-face flashcard-back">
                   <div style="font-size:0.875rem; color:#059669; font-weight:600; margin-bottom:0.75rem;">Arti Kata</div>
-                  <div style="font-size:2rem; font-weight:700; color:#1c1917;">\${item.meaning}</div>
-                  \${item.notes ? \`<div style="margin-top:1rem; font-size:0.95rem; color:#57534e; background:#f5f5f4; padding:0.5rem 1rem; border-radius:0.5rem;">\${item.notes}</div>\` : ''}
-                  <div class="arabic-text \${fontClass}" style="font-size:1.4rem; color:#047857; margin-top:1.5rem;">
-                    \${filterHarakat(item.arabic)}
+                  <div style="font-size:2rem; font-weight:700; color:#1c1917;">\${formatMixedArabicHtml(item.meaning)}</div>
+                  \${item.notes ? \`<div style="margin-top:1rem; font-size:0.95rem; color:#57534e; background:#f5f5f4; padding:0.5rem 1rem; border-radius:0.5rem;">\${formatMixedArabicHtml(item.notes)}</div>\` : ''}
+                  <div lang="ar" class="arabic-text font-arab" style="font-size:1.4rem; color:#047857; margin-top:1.5rem;">
+                    \${escapeHtml(filterHarakat(item.arabic))}
                   </div>
                 </div>
               </div>
@@ -990,13 +1032,13 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
             <div class="card" style="margin-bottom:1.5rem;">
               \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:180px; margin:0 auto 1rem; display:block; border-radius:0.5rem; object-fit:contain;" />\` : ''}
               \${q.questionArabic ? \`
-                <div class="arabic-text \${fontClass}" style="font-size:2rem; font-weight:700; color:#047857; text-align:center;">
-                  \${filterHarakat(q.questionArabic)}
+                <div lang="ar" class="arabic-text font-arab" style="font-size:2rem; font-weight:700; color:#047857; text-align:center;">
+                  \${escapeHtml(filterHarakat(q.questionArabic))}
                 </div>
               \` : ''}
               \${q.questionIndo ? \`
                 <div style="font-size:1.25rem; font-weight:600; text-align:center; margin-top:0.5rem; color:#1c1917;">
-                  \${q.questionIndo}
+                  \${formatMixedArabicHtml(q.questionIndo)}
                 </div>
               \` : ''}
               <div style="display:flex; justify-content:center; gap:0.5rem; margin-top:1rem;">
@@ -1013,7 +1055,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                   else if (idx === selectedChoice) statusClass = 'selected-wrong';
                   else statusClass = 'disabled';
                 }
-                const isChoiceArabic = /[\\u0600-\\u06FF]/.test(ch.text);
+                const isChoiceArabic = ARABIC_REGEX.test(ch.text) && !/[A-Za-z]/.test(ch.text);
                 const chImgSrc = getMediaSrc(ch.mediaImageId);
                 return \`
                   <button class="quiz-choice \${statusClass}" data-index="\${idx}">
@@ -1021,8 +1063,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                       \${['A', 'B', 'C', 'D', 'E'][idx]}
                     </span>
                     \${chImgSrc ? \`<img src="\${chImgSrc}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;" />\` : ''}
-                    <span class="\${isChoiceArabic ? fontClass + ' arabic-text' : ''}" style="flex:1; \${isChoiceArabic ? 'font-size:1.35rem;' : ''}">
-                      \${filterHarakat(ch.text)}
+                    <span \${isChoiceArabic ? 'lang="ar" class="font-arab arabic-text"' : ''} style="flex:1; \${isChoiceArabic ? 'font-size:1.35rem;' : ''}">
+                      \${isChoiceArabic ? escapeHtml(filterHarakat(ch.text)) : formatMixedArabicHtml(filterHarakat(ch.text))}
                     </span>
                   </button>
                 \`;
@@ -1032,7 +1074,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
             \${answered ? \`
               <div style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center;">
                 <div style="color:#57534e; font-size:0.95rem;">
-                  \${q.explanation ? \`<strong>Penjelasan:</strong> \${q.explanation}\` : ''}
+                  \${q.explanation ? \`<strong>Penjelasan:</strong> \${formatMixedArabicHtml(q.explanation)}\` : ''}
                 </div>
                 <button class="btn btn-primary" id="btn-next-quiz" style="padding:0.6rem 1.5rem;">
                   \${curIdx === questions.length - 1 ? 'Lihat Hasil Akhir →' : 'Soal Berikutnya →'}
@@ -1142,10 +1184,10 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                   const isSelected = selectedArabicId === item.id;
                   return \`
                     <div class="match-card \${isMatched ? 'matched' : ''} \${isSelected ? 'selected' : ''}" draggable="\${!isMatched}" data-type="arabic" data-id="\${item.id}">
-                      <div class="arabic-text \${fontClass}" style="font-size:1.6rem; font-weight:700; color:#047857;">
-                        \${filterHarakat(item.arabic)}
+                      <div lang="ar" class="arabic-text font-arab" style="font-size:1.6rem; font-weight:700; color:#047857;">
+                        \${escapeHtml(filterHarakat(item.arabic))}
                       </div>
-                      \${showLatin && item.latin ? \`<div style="font-size:0.85rem; color:#78716c;">\${item.latin}</div>\` : ''}
+                      \${showLatin && item.latin ? \`<div style="font-size:0.85rem; color:#78716c;">\${escapeHtml(item.latin)}</div>\` : ''}
                     </div>
                   \`;
                 }).join('')}
@@ -1161,7 +1203,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                     <div class="match-card \${isMatched ? 'matched' : ''} \${isSelected ? 'selected' : ''}" data-type="meaning" data-id="\${item.id}">
                       \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:55px; border-radius:0.25rem; margin-bottom:0.4rem; object-fit:contain;" />\` : ''}
                       <div style="font-size:1.1rem; font-weight:600; color:#1c1917;">
-                        \${item.meaning}
+                        \${formatMixedArabicHtml(item.meaning)}
                       </div>
                     </div>
                   \`;
@@ -1246,15 +1288,19 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
           const audioSrc = getMediaSrc(slide.mediaAudioId);
           const title = filterHarakat(slide.title || '');
           const content = filterHarakat(slide.content || '');
+          const isTitlePureArab = ARABIC_REGEX.test(title) && !/[A-Za-z]/.test(title);
+          const titleAttr = isTitlePureArab ? 'lang="ar" class="arabic-text font-arab"' : '';
+          const titleHtml = formatMixedArabicHtml(title);
+          const contentHtml = formatMixedArabicHtml(content);
 
           let bodyHtml = '';
           if (slide.layout === 'big-title') {
             bodyHtml = \`
               <div style="text-align:center; margin:auto 0; padding:2rem 0;">
-                <div style="font-size:2.8rem; font-weight:700; color:#047857; margin-bottom:1.5rem;" class="arabic-text \${fontClass}">
-                  \${title}
+                <div style="font-size:2.8rem; font-weight:700; color:#047857; margin-bottom:1.5rem;" \${titleAttr}>
+                  \${titleHtml}
                 </div>
-                \${content ? \`<div style="font-size:1.25rem; color:#44403c; max-width:700px; margin:0 auto; line-height:1.8; white-space:pre-line;">\${content}</div>\` : ''}
+                \${content ? \`<div style="font-size:1.25rem; color:#44403c; max-width:700px; margin:0 auto; line-height:1.8; white-space:pre-line;">\${contentHtml}</div>\` : ''}
                 \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:220px; margin:1.5rem auto 0; border-radius:0.75rem; object-fit:contain; display:block;" />\` : ''}
               </div>
             \`;
@@ -1265,8 +1311,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                   \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:280px; width:100%; border-radius:0.75rem; object-fit:contain;" />\` : '<div style="background:#f5f5f4; border:1px dashed #d6d3d1; height:200px; border-radius:0.75rem; display:flex; align-items:center; justify-content:center; color:#78716c;">Media visual</div>'}
                 </div>
                 <div>
-                  <h2 style="font-size:1.8rem; font-weight:700; color:#1c1917; margin-bottom:1rem;" class="arabic-text \${fontClass}">\${title}</h2>
-                  <div style="font-size:1.05rem; color:#44403c; line-height:1.8; white-space:pre-line;">\${content}</div>
+                  <h2 style="font-size:1.8rem; font-weight:700; color:#1c1917; margin-bottom:1rem;" \${titleAttr}>\${titleHtml}</h2>
+                  <div style="font-size:1.05rem; color:#44403c; line-height:1.8; white-space:pre-line;">\${contentHtml}</div>
                 </div>
               </div>
             \`;
@@ -1274,8 +1320,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
             bodyHtml = \`
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem; align-items:center;">
                 <div>
-                  <h2 style="font-size:1.8rem; font-weight:700; color:#1c1917; margin-bottom:1rem;" class="arabic-text \${fontClass}">\${title}</h2>
-                  <div style="font-size:1.05rem; color:#44403c; line-height:1.8; white-space:pre-line;">\${content}</div>
+                  <h2 style="font-size:1.8rem; font-weight:700; color:#1c1917; margin-bottom:1rem;" \${titleAttr}>\${titleHtml}</h2>
+                  <div style="font-size:1.05rem; color:#44403c; line-height:1.8; white-space:pre-line;">\${contentHtml}</div>
                 </div>
                 <div>
                   \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:280px; width:100%; border-radius:0.75rem; object-fit:contain;" />\` : '<div style="background:#f5f5f4; border:1px dashed #d6d3d1; height:200px; border-radius:0.75rem; display:flex; align-items:center; justify-content:center; color:#78716c;">Media visual</div>'}
@@ -1285,19 +1331,19 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
           } else if (slide.layout === 'image-full') {
             bodyHtml = \`
               <div style="text-align:center;">
-                <h2 style="font-size:1.5rem; font-weight:700; color:#1c1917; margin-bottom:1rem;" class="arabic-text \${fontClass}">\${title}</h2>
+                <h2 style="font-size:1.5rem; font-weight:700; color:#1c1917; margin-bottom:1rem;" \${titleAttr}>\${titleHtml}</h2>
                 \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:360px; max-width:100%; border-radius:0.75rem; object-fit:contain; margin-bottom:1rem;" />\` : ''}
-                \${content ? \`<div style="font-size:0.95rem; color:#57534e; max-width:640px; margin:0 auto; white-space:pre-line;">\${content}</div>\` : ''}
+                \${content ? \`<div style="font-size:0.95rem; color:#57534e; max-width:640px; margin:0 auto; white-space:pre-line;">\${contentHtml}</div>\` : ''}
               </div>
             \`;
           } else {
             bodyHtml = \`
               <div style="max-width:760px; margin:auto; width:100%;">
-                <h2 style="font-size:2rem; font-weight:700; color:#1c1917; text-align:center; border-bottom:1px solid #f5f5f4; padding-bottom:1rem; margin-bottom:1.5rem;" class="arabic-text \${fontClass}">
-                  \${title}
+                <h2 style="font-size:2rem; font-weight:700; color:#1c1917; text-align:center; border-bottom:1px solid #f5f5f4; padding-bottom:1rem; margin-bottom:1.5rem;" \${titleAttr}>
+                  \${titleHtml}
                 </h2>
                 <div style="font-size:1.15rem; color:#44403c; line-height:2; white-space:pre-line; background:#fafaf9; padding:1.5rem; border-radius:0.75rem; border:1px solid #f5f5f4;">
-                  \${content}
+                  \${contentHtml}
                 </div>
               </div>
             \`;
@@ -1316,7 +1362,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
               \${bodyHtml}
               \${showNotes && slide.teacherNotes ? \`
                 <div style="margin-top:1.5rem; padding:1rem; background:#fffbeb; border:1px solid #fef3c7; border-radius:0.5rem; font-size:0.875rem; color:#92400e;">
-                  <strong>Catatan Guru:</strong> \${slide.teacherNotes}
+                  <strong>Catatan Guru:</strong> \${formatMixedArabicHtml(slide.teacherNotes)}
                 </div>
               \` : ''}
             </div>
@@ -1395,12 +1441,12 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
 
               <div class="card" id="card-speak" style="cursor:pointer; text-align:center; padding:2.5rem; max-width:600px; margin:0 auto;">
                 \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:220px; margin-bottom:1.5rem; object-fit:contain; border-radius:0.75rem;" />\` : ''}
-                <div class="arabic-text \${fontClass}" style="font-size:3.2rem; font-weight:700; color:#047857; margin-bottom:0.5rem;">
-                  \${filterHarakat(item.arabic)}
+                <div lang="ar" class="arabic-text font-arab" style="font-size:3.2rem; font-weight:700; color:#047857; margin-bottom:0.5rem;">
+                  \${escapeHtml(filterHarakat(item.arabic))}
                 </div>
-                \${showLatin && item.latin ? \`<div style="font-size:1.15rem; color:#78716c; font-style:italic; margin-bottom:0.5rem;">\${item.latin}</div>\` : ''}
+                \${showLatin && item.latin ? \`<div style="font-size:1.15rem; color:#78716c; font-style:italic; margin-bottom:0.5rem;">\${escapeHtml(item.latin)}</div>\` : ''}
                 <div style="font-size:1.8rem; font-weight:700; color:#1c1917; margin-top:0.5rem;">
-                  \${item.meaning}
+                  \${formatMixedArabicHtml(item.meaning)}
                 </div>
                 <div style="margin-top:1.5rem;">
                   <button class="btn btn-primary" id="btn-vocab-sound">🔊 Dengarkan Pelafalan</button>
@@ -1453,12 +1499,12 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                   return \`
                     <div class="vocab-card" data-idx="\${idx}">
                       \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:120px; object-fit:contain; border-radius:0.5rem; margin-bottom:0.75rem;" />\` : ''}
-                      <div class="arabic-text \${fontClass}" style="font-size:1.8rem; font-weight:700; color:#047857;">
-                        \${filterHarakat(it.arabic)}
+                      <div lang="ar" class="arabic-text font-arab" style="font-size:1.8rem; font-weight:700; color:#047857;">
+                        \${escapeHtml(filterHarakat(it.arabic))}
                       </div>
-                      \${showLatin && it.latin ? \`<div style="font-size:0.85rem; color:#78716c; font-style:italic;">\${it.latin}</div>\` : ''}
+                      \${showLatin && it.latin ? \`<div style="font-size:0.85rem; color:#78716c; font-style:italic;">\${escapeHtml(it.latin)}</div>\` : ''}
                       <div style="font-size:1.1rem; font-weight:700; color:#1c1917; margin-top:0.35rem;">
-                        \${it.meaning}
+                        \${formatMixedArabicHtml(it.meaning)}
                       </div>
                       <div style="margin-top:0.75rem; font-size:0.8rem; color:#059669; font-weight:600;">
                         🔊 Ketuk bersuara
@@ -1530,15 +1576,15 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                         <span class="badge" style="background:#f5f5f4; color:#57534e;">\${idx + 1}</span>
                         <button class="btn btn-outline" style="padding:0.25rem 0.6rem; font-size:0.75rem;" data-speak="\${idx}">🔊</button>
                       </div>
-                      <div class="arabic-text \${fontClass}" style="flex:1; text-align:right; font-weight:700; color:#1c1917; font-size:\${fontSizeRem}rem;">
-                        \${filterHarakat(it.arabic)}
+                      <div lang="ar" class="arabic-text font-arab" style="flex:1; text-align:right; font-weight:700; color:#1c1917; font-size:\${fontSizeRem}rem;">
+                        \${escapeHtml(filterHarakat(it.arabic))}
                       </div>
                     </div>
                     <div style="margin-top:0.75rem; padding-top:0.5rem; border-top:1px solid #f5f5f4; display:flex; justify-content:space-between; align-items:center; font-size:0.875rem;">
                       <span style="color:#059669; font-weight:600; cursor:pointer;" data-toggle-trans="\${idx}">
                         \${isRevealed ? 'Tutup Arti' : '👁️ Lihat Terjemah'}
                       </span>
-                      \${isRevealed ? \`<span style="color:#065f46; font-style:italic;">\${it.translation}</span>\` : ''}
+                      \${isRevealed ? \`<span style="color:#065f46; font-style:italic;">\${formatMixedArabicHtml(it.translation)}</span>\` : ''}
                     </div>
                   </div>
                 \`;
@@ -1641,7 +1687,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 <thead>
                   <tr>
                     <th style="width:40px; text-align:center;">No</th>
-                    \${columns.map(col => \`<th style="\${col.isArabic ? 'text-align:right;' : 'text-align:left;'}">\${col.name}</th>\`).join('')}
+                    \${columns.map(col => \`<th style="\${col.isArabic ? 'text-align:right;' : 'text-align:left;'}">\${formatMixedArabicHtml(col.name)}</th>\`).join('')}
                     <th class="no-print" style="width:50px; text-align:center;">Suara</th>
                   </tr>
                 </thead>
@@ -1654,8 +1700,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                         const cellKey = rIdx + '_' + col.id;
                         const isHidden = hiddenCols[col.id] && !revealedCells[cellKey];
                         return \`
-                          <td style="\${col.isArabic ? 'text-align:right; font-weight:700; font-size:1.25rem;' : ''}" class="\${col.isArabic ? fontClass : ''}">
-                            \${isHidden ? \`<span class="masked-cell" data-reveal="\${cellKey}">❓ Klik buka</span>\` : filterHarakat(val)}
+                          <td \${col.isArabic ? 'lang="ar" dir="rtl" class="font-arab"' : ''} style="\${col.isArabic ? 'text-align:right; font-weight:700; font-size:1.25rem;' : ''}">
+                            \${isHidden ? \`<span class="masked-cell" data-reveal="\${cellKey}">❓ Klik buka</span>\` : (col.isArabic ? escapeHtml(filterHarakat(val)) : formatMixedArabicHtml(filterHarakat(val)))}
                           </td>
                         \`;
                       }).join('')}
@@ -1795,7 +1841,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
           }
 
           const cur = items[currentIndex];
-          const hasArabic = /[\\u0600-\\u06FF]/.test(cur.statement || '');
+          const hasArabic = ARABIC_REGEX.test(cur.statement || '');
+          const isPureArab = hasArabic && !/[A-Za-z]/.test(cur.statement || '');
           const imgSrc = getMediaSrc(cur.mediaImageId);
           const audioSrc = getMediaSrc(cur.mediaAudioId);
 
@@ -1809,7 +1856,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 </div>
                 <div style="color:#374151; font-size:0.95rem; line-height:1.5;">
                   <strong>Pernyataan ini seharusnya:</strong> <span style="font-weight:700; color:\${cur.isTrue ? '#047857' : '#b91c1c'}">\${cur.isTrue ? 'BENAR' : 'SALAH'}</span>
-                  \${cur.explanation ? \`<div style="margin-top:0.5rem; color:#4b5563;">💡 \${cur.explanation}</div>\` : ''}
+                  \${cur.explanation ? \`<div style="margin-top:0.5rem; color:#4b5563;">💡 \${formatMixedArabicHtml(cur.explanation)}</div>\` : ''}
                 </div>
                 <div style="margin-top:1rem; text-align:right;">
                   <button class="btn btn-primary" id="btn-tf-next">
@@ -1833,8 +1880,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
               <div class="card" style="text-align:center; padding:2rem 1.5rem;">
                 \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:180px; border-radius:0.75rem; margin-bottom:1.25rem; object-fit:contain;" />\` : ''}
 
-                <div class="\${hasArabic ? 'arabic-text ' + fontClass : ''}" style="font-size:\${hasArabic ? '2.2rem' : '1.35rem'}; font-weight:700; color:#1c1917; margin-bottom:1.5rem; line-height:1.6;">
-                  \${hasArabic ? filterHarakat(cur.statement) : cur.statement}
+                <div \${isPureArab ? 'lang="ar" class="arabic-text font-arab"' : ''} style="font-size:\${isPureArab ? '2.2rem' : '1.35rem'}; font-weight:700; color:#1c1917; margin-bottom:1.5rem; line-height:1.6;">
+                  \${isPureArab ? escapeHtml(filterHarakat(cur.statement)) : formatMixedArabicHtml(filterHarakat(cur.statement))}
                 </div>
 
                 <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:1.5rem;">
@@ -2000,13 +2047,13 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                         </div>
                         <div class="memory-face memory-back">
                           \${c.type === 'arabic' ? \`
-                            <div class="arabic-text \${fontClass}" style="font-size:1.5rem; font-weight:700; color:#047857; line-height:1.4;">
-                              \${filterHarakat(c.text)}
+                            <div lang="ar" class="arabic-text font-arab" style="font-size:1.5rem; font-weight:700; color:#047857; line-height:1.4;">
+                              \${escapeHtml(filterHarakat(c.text))}
                             </div>
                           \` : \`
                             \${imgSrc ? \`<img src="\${imgSrc}" style="max-height:60px; object-fit:contain; margin-bottom:0.25rem;" />\` : ''}
                             <div style="font-size:0.95rem; font-weight:700; color:#1c1917;">
-                              \${c.text}
+                              \${formatMixedArabicHtml(c.text)}
                             </div>
                           \`}
                         </div>
@@ -2096,6 +2143,9 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
           const canvas = document.getElementById('wheel-canvas');
           if (!canvas) return;
           const ctx = canvas.getContext('2d');
+          const cs = getComputedStyle(canvas);
+          const uiFont = cs.getPropertyValue('--font-ui').trim() || "'Plus Jakarta Sans', system-ui, sans-serif";
+          const arabFont = cs.getPropertyValue('--font-arab').trim() || "'Amiri', serif";
           const size = canvas.width;
           const center = size / 2;
           const radius = center - 12;
@@ -2108,7 +2158,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
             ctx.arc(center, center, radius, 0, 2 * Math.PI);
             ctx.fill();
             ctx.fillStyle = '#fff';
-            ctx.font = 'bold 16px sans-serif';
+            ctx.font = 'bold 16px ' + uiFont;
             ctx.textAlign = 'center';
             ctx.fillText('Roda Kosong', center, center);
             return;
@@ -2137,12 +2187,13 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
             ctx.rotate(startA + arc / 2);
             ctx.textAlign = 'right';
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 15px sans-serif';
+            let label = entries[i].text || '';
+            if (label.length > 16) label = label.substring(0, 15) + '…';
+            const sliceFont = ARABIC_REGEX.test(label) ? arabFont : uiFont;
+            ctx.font = 'bold 15px ' + sliceFont;
             ctx.shadowColor = 'rgba(0,0,0,0.5)';
             ctx.shadowBlur = 4;
 
-            let label = entries[i].text || '';
-            if (label.length > 16) label = label.substring(0, 15) + '…';
             ctx.fillText(label, radius - 16, 5);
             ctx.restore();
           }
@@ -2239,17 +2290,17 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
               \${selectedWinner ? \`
                 <div style="margin-top:1.5rem; background:#ecfdf5; border:2px solid #10b981; border-radius:1rem; padding:1.5rem; text-align:center; animation:fadeIn 0.3s ease;">
                   <div style="font-size:0.85rem; color:#047857; font-weight:700; text-transform:uppercase;">Hasil Terpilih 🎉</div>
-                  <div class="\${/[\\u0600-\\u06FF]/.test(selectedWinner.text) ? 'arabic-text ' + fontClass : ''}" style="font-size:2.2rem; font-weight:800; color:#065f46; margin:0.5rem 0;">
-                    \${selectedWinner.text}
+                  <div \${ARABIC_REGEX.test(selectedWinner.text) && !/[A-Za-z]/.test(selectedWinner.text) ? 'lang="ar" class="arabic-text font-arab"' : ''} style="font-size:2.2rem; font-weight:800; color:#065f46; margin:0.5rem 0;">
+                    \${formatMixedArabicHtml(selectedWinner.text)}
                   </div>
                   \${isQuestionMode && selectedWinner.answer ? \`
                     <div style="background:#fff; border-radius:0.5rem; padding:0.75rem; margin-top:0.75rem; border:1px solid #a7f3d0; text-align:left;">
                       <div style="font-weight:700; font-size:0.85rem; color:#047857;">Jawaban / Penjelasan:</div>
-                      <div style="color:#1f2937; margin-top:0.25rem;">\${selectedWinner.answer}</div>
+                      <div style="color:#1f2937; margin-top:0.25rem;">\${formatMixedArabicHtml(selectedWinner.answer)}</div>
                     </div>
                   \` : ''}
                   <div style="margin-top:1rem; display:flex; justify-content:center; gap:0.5rem;">
-                    \${/[\\u0600-\\u06FF]/.test(selectedWinner.text) ? \`<button class="btn btn-outline" id="btn-winner-speak">🔊 Bacakan</button>\` : ''}
+                    \${ARABIC_REGEX.test(selectedWinner.text) ? \`<button class="btn btn-outline" id="btn-winner-speak">🔊 Bacakan</button>\` : ''}
                     \${eliminateOption ? \`<button class="btn btn-outline" id="btn-winner-eliminate" style="color:#b91c1c; border-color:#fca5a5;">🗑️ Hapus dari Roda</button>\` : ''}
                   </div>
                 </div>
@@ -2259,7 +2310,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 <div style="margin-top:1.5rem; text-align:left; background:#fff; border:1px solid #e7e5e4; border-radius:0.75rem; padding:1rem;">
                   <div style="font-weight:600; font-size:0.875rem; color:#57534e; margin-bottom:0.5rem;">Riwayat Terpilih:</div>
                   <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-                    \${history.map(h => \`<span style="background:#f3f4f6; padding:0.25rem 0.6rem; border-radius:9999px; font-size:0.8rem; color:#374151;">\${h}</span>\`).join('')}
+                    \${history.map(h => \`<span style="background:#f3f4f6; padding:0.25rem 0.6rem; border-radius:9999px; font-size:0.8rem; color:#374151;">\${formatMixedArabicHtml(h)}</span>\`).join('')}
                   </div>
                 </div>
               \` : ''}
@@ -2380,7 +2431,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
 
                 <div style="margin-bottom:0.75rem;">
                   <span style="font-size:0.8rem; color:#78716c; font-weight:600; text-transform:uppercase;">Petunjuk Arti:</span>
-                  <div style="font-size:1.35rem; font-weight:700; color:#1c1917; margin-top:0.25rem;">\${cur.meaning}</div>
+                  <div style="font-size:1.35rem; font-weight:700; color:#1c1917; margin-top:0.25rem;">\${formatMixedArabicHtml(cur.meaning)}</div>
                 </div>
 
                 <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:1.5rem;">
@@ -2398,7 +2449,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                     \${placedLetters.map((card, sIdx) => {
                       if (card) {
                         const statusClass = isEvaluated ? (isCorrect ? 'correct' : 'wrong') : 'filled';
-                        return \`<div class="lo-slot \${statusClass} \${fontClass}" data-slot-idx="\${sIdx}" title="Ketuk untuk mengembalikan">\${card.letter}</div>\`;
+                        return \`<div lang="ar" dir="rtl" class="lo-slot \${statusClass} font-arab" data-slot-idx="\${sIdx}" title="Ketuk untuk mengembalikan">\${escapeHtml(card.letter)}</div>\`;
                       } else {
                         return \`<div class="lo-slot" data-slot-idx="\${sIdx}" style="color:#d6d3d1;">_</div>\`;
                       }
@@ -2431,7 +2482,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                   <div dir="rtl" style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
                     \${availablePool.length === 0 ? '<span style="font-size:0.85rem; color:#9ca3af; font-style:italic;">Semua huruf sudah diletakkan</span>' : ''}
                     \${availablePool.map((c, pIdx) => \`
-                      <button class="lo-card-btn \${fontClass}" data-pool-idx="\${pIdx}">\${c.letter}</button>
+                      <button lang="ar" dir="rtl" class="lo-card-btn font-arab" data-pool-idx="\${pIdx}">\${escapeHtml(c.letter)}</button>
                     \`).join('')}
                   </div>
                 </div>
@@ -2636,7 +2687,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
               <div class="card" style="text-align:center; padding:2rem 1.5rem;">
                 <div style="margin-bottom:0.75rem;">
                   <span style="font-size:0.8rem; color:#78716c; font-weight:600; text-transform:uppercase;">Arti Kalimat:</span>
-                  <div style="font-size:1.35rem; font-weight:700; color:#1c1917; margin-top:0.25rem;">\${cur.translation}</div>
+                  <div style="font-size:1.35rem; font-weight:700; color:#1c1917; margin-top:0.25rem;">\${formatMixedArabicHtml(cur.translation)}</div>
                 </div>
 
                 <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:1.5rem;">
@@ -2654,7 +2705,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                     \${placedWords.length === 0 ? '<span style="font-size:0.85rem; color:#9ca3af; font-style:italic; margin:0 auto;">Ketuk kata-kata di bawah untuk menyusun kalimat</span>' : ''}
                     \${placedWords.map((card, pIdx) => {
                       const statusClass = isEvaluated ? (isCorrect ? 'correct' : 'wrong') : '';
-                      return \`<div class="so-placed-word \${statusClass} \${fontClass}" data-placed-idx="\${pIdx}" title="Ketuk untuk mengembalikan">\${card.word}</div>\`;
+                      return \`<div lang="ar" dir="rtl" class="so-placed-word \${statusClass} font-arab" data-placed-idx="\${pIdx}" title="Ketuk untuk mengembalikan">\${escapeHtml(card.word)}</div>\`;
                     }).join('')}
                   </div>
                 </div>
@@ -2685,7 +2736,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                   <div dir="rtl" style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
                     \${availablePool.length === 0 ? '<span style="font-size:0.85rem; color:#9ca3af; font-style:italic;">Semua kata sudah diletakkan</span>' : ''}
                     \${availablePool.map((c, poolIdx) => \`
-                      <button class="so-word-btn \${fontClass}" data-pool-idx="\${poolIdx}">\${c.word}</button>
+                      <button lang="ar" dir="rtl" class="so-word-btn font-arab" data-pool-idx="\${poolIdx}">\${escapeHtml(c.word)}</button>
                     \`).join('')}
                   </div>
                 </div>
@@ -2890,12 +2941,12 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
 
                 <div style="margin-bottom:1rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:1rem; padding:1.25rem;">
                   <span style="font-size:0.75rem; color:#64748b; font-weight:700; text-transform:uppercase; display:block; margin-bottom:0.5rem;">Lengkapi Kalimat:</span>
-                  <div class="arabic-text \${fontClass}" style="font-size:2rem; font-weight:700; color:#0f172a;">
-                    \${qParts[0] || ''}
+                  <div lang="ar" class="arabic-text font-arab" style="font-size:2rem; font-weight:700; color:#0f172a;">
+                    \${escapeHtml(qParts[0] || '')}
                     <span style="display:inline-block; padding:0.2rem 0.75rem; border-radius:0.5rem; background:\${isEvaluated ? (isCorrect ? '#dcfce7' : '#fee2e2') : '#e0e7ff'}; color:\${isEvaluated ? (isCorrect ? '#166534' : '#991b1b') : '#3730a3'}; border:2px \${isEvaluated ? 'solid' : 'dashed'} \${isEvaluated ? (isCorrect ? '#4ade80' : '#f87171') : '#818cf8'};">
-                      \${userAnswer || '......'}
+                      \${escapeHtml(userAnswer) || '......'}
                     </span>
-                    \${qParts[1] || ''}
+                    \${escapeHtml(qParts[1] || '')}
                   </div>
                 </div>
 
@@ -2906,7 +2957,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
 
                 <!-- Input Answer -->
                 <div style="margin-bottom:1rem; max-width:480px; margin-left:auto; margin-right:auto;">
-                  <input type="text" dir="rtl" id="fb-input" value="\${userAnswer}" class="\${fontClass}" placeholder="Ketik jawaban Arab di sini..." style="width:100%; padding:0.75rem 1rem; font-size:1.5rem; text-align:center; border:2px solid \${isEvaluated ? (isCorrect ? '#22c55e' : '#ef4444') : '#cbd5e1'}; border-radius:0.75rem; outline:none; background:#fff; font-weight:bold;" />
+                  <input type="text" dir="rtl" lang="ar" id="fb-input" value="\${escapeHtml(userAnswer)}" class="font-arab" placeholder="Ketik jawaban Arab di sini..." style="width:100%; padding:0.75rem 1rem; font-size:1.5rem; text-align:center; border:2px solid \${isEvaluated ? (isCorrect ? '#22c55e' : '#ef4444') : '#cbd5e1'}; border-radius:0.75rem; outline:none; background:#fff; font-weight:bold;" />
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem; font-size:0.75rem; color:#64748b;">
                     <span>Ketik langsung atau buka keyboard</span>
                     <button type="button" id="btn-fb-toggle-kb" style="background:none; border:none; color:#4f46e5; font-weight:bold; cursor:pointer;">
@@ -2919,7 +2970,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 \${showKb ? \`
                   <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:0.75rem; padding:0.75rem; margin-bottom:1rem; max-width:550px; margin-left:auto; margin-right:auto;">
                     <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:4px;" dir="rtl">
-                      \${kbKeys.map(k => \`<button type="button" data-key="\${k}" class="\${fontClass}" style="width:36px; height:36px; font-size:1.25rem; font-weight:bold; background:#fff; border:1px solid #94a3b8; border-radius:6px; cursor:pointer;">\${k}</button>\`).join('')}
+                      \${kbKeys.map(k => \`<button type="button" data-key="\${k}" lang="ar" class="font-arab" style="width:36px; height:36px; font-size:1.25rem; font-weight:bold; background:#fff; border:1px solid #94a3b8; border-radius:6px; cursor:pointer;">\${k}</button>\`).join('')}
                       <button type="button" id="btn-fb-bksp" style="height:36px; padding:0 0.75rem; font-size:0.8rem; font-weight:bold; background:#e2e8f0; border:1px solid #94a3b8; border-radius:6px; cursor:pointer;">⌫ Hapus</button>
                       <button type="button" data-key=" " style="height:36px; padding:0 1.25rem; font-size:0.8rem; font-weight:bold; background:#fff; border:1px solid #94a3b8; border-radius:6px; cursor:pointer;">Spasi</button>
                     </div>
@@ -2929,13 +2980,13 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 <!-- Feedback Banner -->
                 \${feedbackMsg ? \`
                   <div style="padding:0.75rem; border-radius:0.75rem; font-weight:bold; font-size:0.9rem; margin-bottom:1rem; background:\${isCorrect ? '#dcfce7' : '#fee2e2'}; color:\${isCorrect ? '#15803d' : '#b91c1c'}; border:1px solid \${isCorrect ? '#86efac' : '#fca5a5'};">
-                    \${feedbackMsg}
+                    \${formatMixedArabicHtml(feedbackMsg)}
                   </div>
                 \` : ''}
 
                 \${isEvaluated && cur.explanation ? \`
                   <div style="text-align:left; font-size:0.8rem; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:0.5rem; padding:0.75rem; margin-bottom:1rem;">
-                    <strong>Penjelasan:</strong> \${cur.explanation}
+                    <strong>Penjelasan:</strong> \${formatMixedArabicHtml(cur.explanation)}
                   </div>
                 \` : ''}
 
@@ -3166,7 +3217,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
 
                   \${cur.hint ? \`
                     <div style="margin-top:0.75rem; font-size:0.85rem; color:#b45309; background:#fef3c7; border:1px solid #fde68a; border-radius:0.5rem; padding:0.4rem 1rem;">
-                      💡 <strong>Petunjuk:</strong> \${cur.hint}
+                      💡 <strong>Petunjuk:</strong> \${formatMixedArabicHtml(cur.hint)}
                     </div>
                   \` : ''}
                 </div>
@@ -3185,8 +3236,8 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                       else { bg = '#f1f5f9'; col = '#94a3b8'; }
                     }
                     return \`
-                      <button type="button" class="guess-choice-btn \${fontClass}" data-choice="\${c}" \${isEvaluated ? 'disabled' : ''} style="padding:1rem; font-size:1.75rem; font-weight:bold; background:\${bg}; border:2px solid \${border}; color:\${col}; border-radius:1rem; cursor:pointer; transition:all 0.2s;" dir="rtl">
-                        \${c}
+                      <button type="button" lang="ar" class="guess-choice-btn font-arab" data-choice="\${escapeHtml(c)}" \${isEvaluated ? 'disabled' : ''} style="padding:1rem; font-size:1.75rem; font-weight:bold; background:\${bg}; border:2px solid \${border}; color:\${col}; border-radius:1rem; cursor:pointer; transition:all 0.2s;" dir="rtl">
+                        \${escapeHtml(c)}
                       </button>
                     \`;
                   }).join('')}
@@ -3195,7 +3246,7 @@ export async function generateOfflineHTML(draft: Draft): Promise<string> {
                 <!-- Feedback -->
                 \${isEvaluated ? \`
                   <div style="padding:1rem; border-radius:0.75rem; font-weight:bold; font-size:1rem; margin-bottom:1rem; background:\${isCorrect ? '#dcfce7' : '#fee2e2'}; color:\${isCorrect ? '#15803d' : '#b91c1c'}; border:1px solid \${isCorrect ? '#86efac' : '#fca5a5'};">
-                    \${isCorrect ? 'Tebakan Tepat! Mumtaz! 🎉' : 'Kurang tepat. Jawaban yang benar: ' + cur.answer}
+                    \${isCorrect ? 'Tebakan Tepat! Mumtaz! 🎉' : formatMixedArabicHtml('Kurang tepat. Jawaban yang benar: ' + (cur.answer || ''))}
                   </div>
                   <button class="btn btn-primary" id="btn-guess-next" style="background:#059669; padding:0.6rem 2rem;">
                     Lanjut ke Tebakan Berikutnya ➔

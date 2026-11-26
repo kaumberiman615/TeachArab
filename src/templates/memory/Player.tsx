@@ -22,6 +22,7 @@ import {
   GameResultScreen,
 } from '../../components/game/GameShared';
 import { LogoIcon } from '../../components/Logo';
+import { MixedArabicText } from '../../components/MixedArabicText';
 
 interface MemoryPlayerProps {
   items: MemoryCardPair[];
@@ -71,13 +72,6 @@ export default function MemoryPlayer({
   const [teamScores, setTeamScores] = useState<number[]>(Array(teamCount).fill(0));
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
-
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   // Initialize and shuffle cards
   const startNewGame = (selectedPairsNum = pairCount) => {
@@ -417,7 +411,8 @@ export default function MemoryPlayer({
                       </span>
                       <div
                         dir="rtl"
-                        className={`text-2xl sm:text-3xl font-extrabold leading-[2.2] ${fontClass}`}
+                        lang="ar"
+                        className="text-2xl sm:text-3xl font-extrabold leading-[2.2] font-arab"
                       >
                         {theme.showHarakat ? card.arabicText : removeHarakat(card.arabicText || '')}
                       </div>
@@ -438,7 +433,7 @@ export default function MemoryPlayer({
                         />
                       )}
                       <div className="text-base sm:text-lg font-black text-[#0A254D] leading-snug">
-                        {card.meaningText}
+                        <MixedArabicText text={card.meaningText} />
                       </div>
                       {card.isMatched && (
                         <CheckCircle className="w-5 h-5 text-emerald-600 mt-2 stroke-[2.5]" />

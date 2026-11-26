@@ -11,32 +11,42 @@ export function createEmptySentence(): ReadingSentence {
 export const DEFAULT_READING_SENTENCES: ReadingSentence[] = [
   {
     id: 'sent_1',
-    arabic: 'إِسْمِي عُمَرُ، وَأَنَا طَالِبٌ فِي المَدْرَسَةِ المُتَوَسِّطَةِ الإِسْلَامِيَّةِ.',
-    translation: 'Namaku Umar, dan aku seorang siswa di Madrasah Tsanawiyah.',
+    arabic: 'اِسْمِي أَحْمَدُ.',
+    translation: 'Namaku Ahmad.',
   },
   {
     id: 'sent_2',
-    arabic: 'أَسْتَيْقِظُ مِنَ النَّوْمِ كُلَّ يَوْمٍ فِي السَّاعَةِ الرَّابِعَةِ صَبَاحًا.',
-    translation: 'Aku bangun dari tidur setiap hari pada pukul empat pagi.',
+    arabic: 'أَنَا طَالِبٌ فِي الصَّفِّ الْعَاشِرِ.',
+    translation: 'Aku siswa kelas sepuluh.',
   },
   {
     id: 'sent_3',
-    arabic: 'أَتَوَضَّأُ ثُمَّ أُصَلِّي الصُّبْحَ جَمَاعَةً مَعَ أَبِي فِي المَسْجِدِ.',
-    translation: 'Aku berwudhu kemudian shalat Subuh berjamaah bersama ayahku di masjid.',
+    arabic: 'هِوَايَتِيْ اَلْقِرَاءَةُ.',
+    translation: 'Hobiku membaca.',
   },
   {
     id: 'sent_4',
-    arabic: 'فِي السَّاعَةِ السَّادِسَةِ، أَتَنَاوَلُ الفُطُورَ اللَّذِيذَ ثُمَّ أَرْكَبُ الدَّرَّاجَةَ إِلَى المَدْرَسَةِ.',
-    translation: 'Pada pukul enam, aku sarapan lezat kemudian mengendarai sepeda ke sekolah.',
+    arabic: 'أَقْرَأُ الْكُتُبَ فِي وَقْتِ الْفَرَاغِ.',
+    translation: 'Aku membaca buku di waktu luang.',
   },
   {
     id: 'sent_5',
-    arabic: 'فِي الفَصْلِ، أَدْرُسُ اللُّغَةَ العَرَبِيَّةَ بِحَمَاسَةٍ وَأَسْتَمِعُ إِلَى شَرْحِ الأُسْتَاذِ بِعِنَايَةٍ.',
-    translation: 'Di dalam kelas, aku belajar bahasa Arab dengan penuh antusias dan mendengarkan penjelasan guru dengan seksama.',
+    arabic: 'أُحِبُّ السِّبَاحَةَ أَيْضًا.',
+    translation: 'Aku juga suka berenang.',
   },
   {
     id: 'sent_6',
-    arabic: 'اللُّغَةُ العَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ وَسَهْلَةٌ لِمَنْ يَجْتَهِدُ فِي تَعَلُّمِهَا.',
-    translation: 'Bahasa Arab adalah bahasa yang indah dan mudah bagi siapa saja yang bersungguh-sungguh mempelajarinya.',
+    arabic: 'أَسْبَحُ فِي الْمَسْبَحِ يَوْمَ الْجُمُعَةِ.',
+    translation: 'Aku berenang di kolam renang pada hari Jumat.',
+  },
+  {
+    id: 'sent_7',
+    arabic: 'هِوَايَةُ أَخِي كُرَةُ الْقَدَمِ.',
+    translation: 'Hobinya kakakku sepak bola.',
+  },
+  {
+    id: 'sent_8',
+    arabic: 'هُوَ يَلْعَبُ كُرَةَ الْقَدَمِ مَعَ أَصْدِقَائِهِ.',
+    translation: 'Dia bermain sepak bola bersama teman-temannya.',
   },
 ];

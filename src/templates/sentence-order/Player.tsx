@@ -25,6 +25,7 @@ import {
   GameTopBar,
   GameResultScreen,
 } from '../../components/game/GameShared';
+import { MixedArabicText } from '../../components/MixedArabicText';
 
 interface SentenceOrderPlayerProps {
   items: SentenceOrderItem[];
@@ -71,13 +72,6 @@ export default function SentenceOrderPlayer({
   const teamNames = settings.teamNames || ['Tim Merah', 'Tim Biru', 'Tim Hijau', 'Tim Kuning'].slice(0, teamCount);
   const [currentTeam, setCurrentTeam] = useState(0);
   const [teamScores, setTeamScores] = useState<number[]>(Array(teamCount).fill(0));
-
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   const currentItem = (runtimeItems && runtimeItems[currentIndex]) || (items && items[0]) || null;
 
@@ -360,7 +354,7 @@ export default function SentenceOrderPlayer({
         <div className="flex flex-col items-center space-y-2">
           <span className="text-xs font-black text-[#0A254D]/60 uppercase tracking-wider">Arti Kalimat:</span>
           <h3 className="text-xl sm:text-2xl font-black text-[#0A254D] max-w-xl">
-            "{currentItem.translation || 'Susun kalimat bahasa Arab di bawah ini'}"
+            "<MixedArabicText text={currentItem.translation || 'Susun kalimat bahasa Arab di bawah ini'} />"
           </h3>
 
           <div className="flex items-center gap-2 pt-1">
@@ -416,10 +410,10 @@ export default function SentenceOrderPlayer({
                   }`}
                   title="Klik untuk mengembalikan kata ke daftar"
                 >
-                  <span className={`${fontClass} text-2xl sm:text-3xl font-extrabold leading-[2.2]`}>
+                  <span lang="ar" className="font-arab text-2xl sm:text-3xl font-extrabold leading-[2.2]">
                     {card.word}
                   </span>
-                  <span className="text-[10px] opacity-80 font-mono font-bold">#{idx + 1}</span>
+                  <span className="text-[10px] opacity-80 font-bold">#{idx + 1}</span>
                 </button>
               ))
             )}
@@ -514,8 +508,9 @@ export default function SentenceOrderPlayer({
                 <button
                   type="button"
                   key={card.uid}
+                  lang="ar"
                   onClick={() => handleSelectPoolCard(card)}
-                  className={`px-4.5 py-3 bg-white hover:bg-pink-50/50 hover:border-[#FF3B8D] active:translate-y-1 border-2 border-[#0A254D]/15 text-[#0A254D] rounded-2xl shadow-[0_4px_0_rgba(10,37,77,0.08)] flex items-center justify-center cursor-pointer transition-all ${fontClass} text-2xl sm:text-3xl font-extrabold select-none leading-loose`}
+                  className="px-4.5 py-3 bg-white hover:bg-pink-50/50 hover:border-[#FF3B8D] active:translate-y-1 border-2 border-[#0A254D]/15 text-[#0A254D] rounded-2xl shadow-[0_4px_0_rgba(10,37,77,0.08)] flex items-center justify-center cursor-pointer transition-all font-arab text-2xl sm:text-3xl font-extrabold select-none leading-loose"
                   title="Klik untuk menaruh ke kotak jawaban"
                 >
                   {card.word}

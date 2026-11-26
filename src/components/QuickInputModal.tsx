@@ -136,7 +136,7 @@ export default function QuickInputModal({
               onChange={(e) => setRawText(e.target.value)}
               placeholder={placeholder}
               rows={8}
-              className="w-full p-3.5 text-xs sm:text-sm font-mono border-2 border-stone-200 rounded-2xl focus:outline-[#00B4D8] focus:bg-stone-50/50 resize-y text-[#0A254D]"
+              className="w-full p-3.5 text-xs sm:text-sm font-ui border-2 border-stone-200 rounded-2xl focus:outline-[#00B4D8] focus:bg-stone-50/50 resize-y text-[#0A254D]"
             />
           </div>
 

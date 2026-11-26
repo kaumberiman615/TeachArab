@@ -38,13 +38,6 @@ export default function QuizEditor({
   onOpenAiAssistant,
   aiEnabled,
 }: QuizEditorProps) {
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
-
   // Ensure items have normalized choices
   const normalizedItems: QuizItem[] = (items || []).map((it) => ({
     ...it,
@@ -338,10 +331,11 @@ export default function QuizEditor({
                 <input
                   type="text"
                   dir="rtl"
+                  lang="ar"
                   value={item.questionArabic}
                   onChange={(e) => handleChangeField(index, 'questionArabic', e.target.value)}
                   placeholder="مثال: مَا اسْمُ هَذَا؟"
-                  className={`w-full px-4 py-3 text-2xl sm:text-3xl ${fontClass} border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:bg-white bg-stone-50 text-right leading-[2.2] transition-all`}
+                  className="w-full px-4 py-3 text-2xl sm:text-3xl font-arab border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:bg-white bg-stone-50 text-right leading-[2.2] transition-all"
                 />
               </div>
 

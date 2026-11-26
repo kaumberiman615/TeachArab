@@ -3,27 +3,33 @@ import { GuessItem } from '../../types';
 export const DEFAULT_GUESS_ITEMS: GuessItem[] = [
   {
     id: 'guess_1',
-    answer: 'مَسْجِدٌ',
-    wrongChoices: ['مَدْرَسَةٌ', 'بَيْتٌ', 'حَدِيقَةٌ'],
-    hint: 'Tempat ibadah salat bagi umat Islam (Masjid)',
+    answer: 'الرَّسْمُ',
+    wrongChoices: [],
+    hint: 'Hobi menggambar (tambahkan gambar atau audio sendiri)',
   },
   {
     id: 'guess_2',
-    answer: 'كِتَابٌ',
-    wrongChoices: ['قَلَمٌ', 'مِمْسَحَةٌ', 'مِسْطَرَةٌ'],
-    hint: 'Benda untuk membaca dan belajar (Buku)',
+    answer: 'السِّبَاحَةُ',
+    wrongChoices: [],
+    hint: 'Hobi berenang (tambahkan gambar atau audio sendiri)',
   },
   {
     id: 'guess_3',
-    answer: 'جَمَلٌ',
-    wrongChoices: ['أَسَدٌ', 'فِيلٌ', 'حِصَانٌ'],
-    hint: 'Hewan berpunuk yang hidup di gurun pasir (Unta)',
+    answer: 'كُرَةُ الْقَدَمِ',
+    wrongChoices: [],
+    hint: 'Olahraga sepak bola (tambahkan gambar atau audio sendiri)',
   },
   {
     id: 'guess_4',
-    answer: 'سَيَّارَةٌ',
-    wrongChoices: ['طَائِرَةٌ', 'سَفِينَةٌ', 'دَرَّاجَةٌ'],
-    hint: 'Kendaraan roda empat di jalan raya (Mobil)',
+    answer: 'التَّصْوِيرُ',
+    wrongChoices: [],
+    hint: 'Hobi fotografi (tambahkan gambar atau audio sendiri)',
+  },
+  {
+    id: 'guess_5',
+    answer: 'الطَّبْخُ',
+    wrongChoices: [],
+    hint: 'Hobi memasak (tambahkan gambar atau audio sendiri)',
   },
 ];
 

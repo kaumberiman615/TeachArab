@@ -14,7 +14,7 @@ import GameGalleryPage from './pages/GameGalleryPage';
 import { AuthProvider } from './services/authContext';
 import { TemplateType } from './types';
 import { getTemplate } from './templates/registry';
-import { saveDraft } from './services/storage';
+import { saveDraft, migrateSampleDraftsIfNeeded } from './services/storage';
 import ErrorBoundary from './components/ErrorBoundary';
 
 export default function App() {
@@ -35,6 +35,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // Upgrade outdated sample drafts in IndexedDB on startup (user drafts untouched)
+  useEffect(() => {
+    migrateSampleDraftsIfNeeded();
+  }, []);
+
   const navigate = (path: string) => {
     window.location.hash = path;
     setCurrentRoute(path);
@@ -47,6 +52,8 @@ export default function App() {
     const draft = templateDef.createDefaultDraft();
     if (!useSampleData) {
       draft.items = [];
+      draft.isSample = false;
+      delete draft.seedVersion;
     }
     // Save to IndexedDB so it has an ID right away
     await saveDraft(draft);
@@ -114,7 +121,7 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900 font-sans antialiased">
+      <div className="min-h-screen flex flex-col bg-stone-50 text-stone-900 antialiased">
         {/* Hide standard header in projector view or student public view */}
         {!isStandaloneView && (
           <Header currentPath={pathOnly} onNavigate={navigate} />

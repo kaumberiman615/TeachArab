@@ -3,27 +3,27 @@ import { FillBlankItem } from '../../types';
 export const DEFAULT_FILL_BLANK_ITEMS: FillBlankItem[] = [
   {
     id: 'fb_1',
-    question: 'يَذْهَبُ الطَّالِبُ إِلَى ___ صَبَاحًا',
-    answers: ['الْمَدْرَسَةِ', 'المدرسة'],
-    explanation: 'Siswa pergi ke sekolah pada waktu pagi.',
+    question: 'أَقْرَأُ الْكُتُبَ فِي وَقْتِ ___',
+    answers: ['الْفَرَاغِ', 'فراغ'],
+    explanation: 'Aku membaca buku di waktu luang (وَقْتِ الْفَرَاغِ).',
   },
   {
     id: 'fb_2',
-    question: 'أَنَا أَكْتُبُ الدَّرْسَ بِـ ___',
-    answers: ['الْقَلَمِ', 'القلم', 'قَلَمٍ', 'قلم'],
-    explanation: 'Saya menulis pelajaran dengan menggunakan pena.',
+    question: 'أَسْبَحُ فِي ___ يَوْمَ الْجُمُعَةِ',
+    answers: ['الْمَسْبَحِ', 'مسبح'],
+    explanation: 'Aku berenang di kolam renang (الْمَسْبَحِ) pada hari Jumat.',
   },
   {
     id: 'fb_3',
-    question: 'الْقُرْآنُ الْكَرِيمُ كِتَابُ ___',
-    answers: ['اللَّهِ', 'الله'],
-    explanation: 'Al-Qur\'an Al-Karim adalah firman dan kitab Allah SWT.',
+    question: "Arti 'berenang' dalam bahasa Arab (isi satu kata)",
+    answers: ['السِّبَاحَةُ', 'سباحة'],
+    explanation: 'Berenang dalam bahasa Arab adalah السِّبَاحَةُ.',
   },
   {
     id: 'fb_4',
-    question: 'مَكَانُ الصَّلَاةِ هُوَ ___',
-    answers: ['الْمَسْجِدُ', 'المسجد'],
-    explanation: 'Tempat untuk melaksanakan salat berjamaah adalah masjid.',
+    question: 'هِوَايَتِي ___ (membaca)',
+    answers: ['الْقِرَاءَةُ', 'قراءة'],
+    explanation: 'Membaca dalam bahasa Arab adalah الْقِرَاءَةُ.',
   },
 ];
 

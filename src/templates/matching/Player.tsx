@@ -21,6 +21,7 @@ import {
 } from '../../components/game/GameShared';
 
 import { getMediaUrl } from '../../utils/media';
+import MixedArabicText from '../../components/MixedArabicText';
 
 interface MatchingPlayerProps {
   items: MatchingPair[];
@@ -136,13 +137,6 @@ export default function MatchingPlayer({
       </div>
     );
   }
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -349,7 +343,9 @@ export default function MatchingPlayer({
                 }`}
               >
                 <div
-                  className={`arabic-text ${fontClass} text-2xl sm:text-3xl font-extrabold leading-loose`}
+                  lang="ar"
+                  dir="rtl"
+                  className="arabic-text font-arab text-2xl sm:text-3xl font-extrabold leading-loose"
                 >
                   {displayText}
                 </div>
@@ -394,7 +390,7 @@ export default function MatchingPlayer({
                   <ImageMediaPreview media={attachedImg} alt="Gambar Arti" />
                 )}
                 <div className="text-base sm:text-lg font-bold text-[#0A254D]">
-                  {item.meaning}
+                  <MixedArabicText text={item.meaning} />
                 </div>
               </div>
             );

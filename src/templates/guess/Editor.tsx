@@ -91,13 +91,6 @@ export default function GuessEditor({
     updateItem(itemIndex, { wrongChoices: next });
   };
 
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
-
   return (
     <div className="space-y-6">
       {/* Settings Bar */}
@@ -314,10 +307,11 @@ export default function GuessEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     value={item.answer}
                     onChange={(e) => updateItem(idx, { answer: e.target.value })}
                     placeholder="جَمَلٌ..."
-                    className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] ${fontClass}`}
+                    className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] font-arab"
                   />
                 </div>
 
@@ -352,10 +346,11 @@ export default function GuessEditor({
                       key={cIdx}
                       type="text"
                       dir="rtl"
+                      lang="ar"
                       value={item.wrongChoices?.[cIdx] || ''}
                       onChange={(e) => updateWrongChoice(idx, cIdx, e.target.value)}
                       placeholder={`Pilihan salah ${cIdx + 1} (Arab)...`}
-                      className={`w-full px-3.5 py-2 text-xl sm:text-2xl leading-[2.2] bg-white border-2 border-stone-300 rounded-xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden ${fontClass}`}
+                      className="w-full px-3.5 py-2 text-xl sm:text-2xl leading-[2.2] bg-white border-2 border-stone-300 rounded-xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden font-arab"
                     />
                   ))}
                 </div>

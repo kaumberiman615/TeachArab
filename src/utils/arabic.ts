@@ -204,4 +204,45 @@ export function normalizeArabicText(
   return result.toLowerCase();
 }
 
+export const UI_FONT_STACK = "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
+export const DEFAULT_ARABIC_FONT_STACK = "'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', serif";
 
+/**
+ * Resolve draft theme fontFamily to a standardized --font-arab CSS font-family stack.
+ */
+export function resolveArabicFontFamily(fontFamily?: string): string {
+  if (fontFamily === 'Noto Naskh Arabic') {
+    return "'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', serif";
+  }
+  if (fontFamily === 'Scheherazade New') {
+    return "'Scheherazade New', 'Amiri', 'Noto Naskh Arabic', serif";
+  }
+  return DEFAULT_ARABIC_FONT_STACK;
+}
+
+const ARABIC_SCRIPT_CHECK = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const ARABIC_SEGMENT_SPLIT = /([\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+(?:\s+[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+)*)/g;
+
+export function hasArabicScript(text?: string | null): boolean {
+  if (!text) return false;
+  return ARABIC_SCRIPT_CHECK.test(text);
+}
+
+/**
+ * Split a string containing mixed Indonesian/Latin and Arabic into segments
+ * so Arabic phrases can be wrapped in lang="ar" dir="rtl" with --font-arab.
+ */
+export function splitMixedArabicSegments(text: string): Array<{ text: string; isArabic: boolean }> {
+  if (!text) return [];
+  if (!ARABIC_SCRIPT_CHECK.test(text)) {
+    return [{ text, isArabic: false }];
+  }
+
+  const parts = text.split(ARABIC_SEGMENT_SPLIT);
+  return parts
+    .filter((p) => p.length > 0)
+    .map((part) => ({
+      text: part,
+      isArabic: ARABIC_SCRIPT_CHECK.test(part),
+    }));
+}

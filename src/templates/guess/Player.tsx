@@ -4,6 +4,7 @@ import { normalizeArabicText, speakArabic, removeHarakat } from '../../utils/ara
 import { soundManager } from '../../utils/sound';
 import { getMediaUrl } from '../../utils/media';
 import ArabicKeyboard from '../../components/ArabicKeyboard';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   VolumeX,
@@ -80,13 +81,6 @@ export default function GuessPlayer({
   const teamNames = settings.teamNames || ['Tim Merah', 'Tim Biru', 'Tim Hijau', 'Tim Kuning'].slice(0, teamCount);
   const [currentTeam, setCurrentTeam] = useState(0);
   const [teamScores, setTeamScores] = useState<number[]>(Array(teamCount).fill(0));
-
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
 
   const currentItem = (runtimeItems && runtimeItems[currentIndex]) || (items && items[0]) || null;
   const currentMode = currentItem?.answerMode || settings.guessAnswerMode || 'choice';
@@ -430,7 +424,7 @@ export default function GuessPlayer({
           {/* Hint text if present */}
           {currentItem.hint && (
             <div className="mt-3 px-4 py-2 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl text-xs font-bold max-w-md">
-              💡 <strong>Petunjuk:</strong> {currentItem.hint}
+              💡 <strong>Petunjuk:</strong> <MixedArabicText text={currentItem.hint} />
             </div>
           )}
         </div>
@@ -462,9 +456,9 @@ export default function GuessPlayer({
                   type="button"
                   disabled={isEvaluated}
                   onClick={() => handleSelectChoice(choice)}
-                  className={`p-4.5 rounded-2xl border-2 text-2xl sm:text-3xl transition-all cursor-pointer flex items-center justify-center font-extrabold leading-[2.2] ${fontClass} ${btnStyle}`}
+                  className={`p-4.5 rounded-2xl border-2 text-2xl sm:text-3xl transition-all cursor-pointer flex items-center justify-center font-extrabold leading-[2.2] font-arab ${btnStyle}`}
                 >
-                  <span dir="rtl">{choice}</span>
+                  <span dir="rtl" lang="ar">{choice}</span>
                 </button>
               );
             })}
@@ -477,6 +471,7 @@ export default function GuessPlayer({
                 ref={inputRef}
                 type="text"
                 dir="rtl"
+                lang="ar"
                 disabled={isEvaluated}
                 value={userAnswer}
                 onChange={(e) => setUserAnswer(e.target.value)}
@@ -487,7 +482,7 @@ export default function GuessPlayer({
                   }
                 }}
                 placeholder="Ketik nama benda / kata Arab di sini..."
-                className={`w-full py-4 px-5 text-2xl sm:text-3xl font-extrabold bg-slate-50 border-2 rounded-2xl focus:bg-white focus:outline-hidden transition-all text-center leading-[2.2] ${fontClass} ${
+                className={`w-full py-4 px-5 text-2xl sm:text-3xl font-extrabold bg-slate-50 border-2 rounded-2xl focus:bg-white focus:outline-hidden transition-all text-center leading-[2.2] font-arab ${
                   isEvaluated
                     ? isCorrect
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-950 shadow-[0_4px_0_#10B981]'
@@ -539,7 +534,7 @@ export default function GuessPlayer({
             {!isCorrect && (
               <div className="text-sm font-medium">
                 Jawaban yang benar:{' '}
-                <strong dir="rtl" className={`text-xl text-[#0A254D] mx-1 font-extrabold ${fontClass}`}>
+                <strong dir="rtl" lang="ar" className="text-xl text-[#0A254D] mx-1 font-extrabold font-arab">
                   {currentItem.answer}
                 </strong>
               </div>

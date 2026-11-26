@@ -111,7 +111,8 @@ export default function ArabicKeyboard({
                       key={char}
                       type="button"
                       onClick={() => onInsertChar(char)}
-                      className="flex-1 min-w-[28px] sm:min-w-[34px] h-10 bg-stone-50 hover:bg-yellow-bubble/20 hover:border-yellow-bubble active:scale-95 border-2 border-stone-200 rounded-xl text-xl font-amiri font-bold flex items-center justify-center transition-all cursor-pointer shadow-xs text-navy-deep"
+                      lang="ar"
+                      className="flex-1 min-w-[28px] sm:min-w-[34px] h-10 bg-stone-50 hover:bg-yellow-bubble/20 hover:border-yellow-bubble active:scale-95 border-2 border-stone-200 rounded-xl text-xl font-arab font-bold flex items-center justify-center transition-all cursor-pointer shadow-xs text-navy-deep"
                     >
                       {char}
                     </button>
@@ -131,7 +132,7 @@ export default function ArabicKeyboard({
                   onClick={() => onInsertChar(item.char)}
                   className="h-12 bg-stone-50 hover:bg-cyan-ice hover:border-cyan-bubble active:scale-95 border-2 border-stone-200 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer p-1 text-navy-deep"
                 >
-                  <span className="text-2xl font-amiri font-bold leading-none">{item.label}</span>
+                  <span lang="ar" className="text-2xl font-arab font-bold leading-none">{item.label}</span>
                   <span className="text-[10px] text-stone-500 font-semibold mt-0.5">{item.name}</span>
                 </button>
               ))}
@@ -147,7 +148,8 @@ export default function ArabicKeyboard({
                     key={num}
                     type="button"
                     onClick={() => onInsertChar(num)}
-                    className="flex-1 h-10 bg-stone-50 hover:bg-yellow-bubble/20 hover:border-yellow-bubble active:scale-95 border-2 border-stone-200 rounded-xl text-lg font-amiri font-bold flex items-center justify-center cursor-pointer text-navy-deep"
+                    lang="ar"
+                    className="flex-1 h-10 bg-stone-50 hover:bg-yellow-bubble/20 hover:border-yellow-bubble active:scale-95 border-2 border-stone-200 rounded-xl text-lg font-arab font-bold flex items-center justify-center cursor-pointer text-navy-deep"
                   >
                     {num}
                   </button>
@@ -180,7 +182,8 @@ export default function ArabicKeyboard({
             <button
               type="button"
               onClick={() => onInsertChar('\u064E')}
-              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-amiri font-bold cursor-pointer transition-colors"
+              lang="ar"
+              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-arab font-bold cursor-pointer transition-colors"
               title="Fathah"
             >
               ـَ
@@ -188,7 +191,8 @@ export default function ArabicKeyboard({
             <button
               type="button"
               onClick={() => onInsertChar('\u0650')}
-              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-amiri font-bold cursor-pointer transition-colors"
+              lang="ar"
+              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-arab font-bold cursor-pointer transition-colors"
               title="Kasrah"
             >
               ـِ
@@ -196,7 +200,8 @@ export default function ArabicKeyboard({
             <button
               type="button"
               onClick={() => onInsertChar('\u064F')}
-              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-amiri font-bold cursor-pointer transition-colors"
+              lang="ar"
+              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-arab font-bold cursor-pointer transition-colors"
               title="Dammah"
             >
               ـُ
@@ -204,7 +209,8 @@ export default function ArabicKeyboard({
             <button
               type="button"
               onClick={() => onInsertChar('\u0652')}
-              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-amiri font-bold cursor-pointer transition-colors"
+              lang="ar"
+              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-arab font-bold cursor-pointer transition-colors"
               title="Sukun"
             >
               ـْ
@@ -212,7 +218,8 @@ export default function ArabicKeyboard({
             <button
               type="button"
               onClick={() => onInsertChar('\u0651')}
-              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-amiri font-bold cursor-pointer transition-colors"
+              lang="ar"
+              className="min-h-[38px] px-3 bg-cyan-ice hover:bg-cyan-bubble hover:text-white border border-cyan-bubble/30 rounded-full text-sm font-arab font-bold cursor-pointer transition-colors"
               title="Shaddah"
             >
               ـّ

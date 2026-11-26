@@ -22,6 +22,7 @@ import {
 } from '../components/UploadProgressModal';
 import ErrorBoundary from '../components/ErrorBoundary';
 import { formatAppError } from '../utils/errorHelper';
+import { resolveArabicFontFamily } from '../utils/arabic';
 import {
   Save,
   Download,
@@ -447,13 +448,13 @@ export default function EditorPage({
     }, 10);
   };
 
-  // Updaters
+  // Updaters (clear isSample once user edits content)
   const handleUpdateItems = (newItems: any[]) => {
-    setDraft((prev) => ({ ...prev, items: newItems }));
+    setDraft((prev) => ({ ...prev, items: newItems, isSample: false }));
   };
 
   const handleUpdateMediaFiles = (newMedia: Record<string, MediaItem>) => {
-    setDraft((prev) => ({ ...prev, mediaFiles: newMedia }));
+    setDraft((prev) => ({ ...prev, mediaFiles: newMedia, isSample: false }));
   };
 
   const handleAddMedia = (file: File, type: 'image' | 'audio' | 'video'): Promise<string> => {
@@ -470,6 +471,7 @@ export default function EditorPage({
 
       setDraft((prev) => ({
         ...prev,
+        isSample: false,
         mediaFiles: {
           ...prev.mediaFiles,
           [mediaId]: mediaItem,
@@ -486,6 +488,7 @@ export default function EditorPage({
       delete nextMedia[mediaId];
       return {
         ...prev,
+        isSample: false,
         mediaFiles: nextMedia,
       };
     });
@@ -494,6 +497,7 @@ export default function EditorPage({
   const handleUpdateTheme = (newTheme: Partial<ThemeConfig>) => {
     setDraft((prev) => ({
       ...prev,
+      isSample: false,
       theme: { ...prev.theme, ...newTheme },
     }));
   };
@@ -501,6 +505,7 @@ export default function EditorPage({
   const handleUpdateSettings = (newSettings: Partial<DraftSettings>) => {
     setDraft((prev) => ({
       ...prev,
+      isSample: false,
       settings: { ...prev.settings, ...newSettings },
     }));
   };
@@ -546,7 +551,10 @@ export default function EditorPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFCFC] flex flex-col pb-32">
+    <div
+      className="min-h-screen bg-[#FAFCFC] flex flex-col pb-32"
+      style={{ '--font-arab': resolveArabicFontFamily(draft.theme?.fontFamily) } as React.CSSProperties}
+    >
       {/* Top Action Toolbar */}
       <div className="bg-white border-b-2 border-stone-100 px-4 sm:px-6 py-3 sticky top-16 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -590,7 +598,7 @@ export default function EditorPage({
               <input
                 type="text"
                 value={draft.title}
-                onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+                onChange={(e) => setDraft({ ...draft, title: e.target.value, isSample: false })}
                 placeholder="Judul Materi / Game..."
                 className="w-full text-base sm:text-lg font-black text-[#0A254D] bg-transparent border-b-2 border-transparent hover:border-stone-300 focus:border-[#00B4D8] focus:bg-stone-50 px-1 py-0.5 rounded-lg transition-all focus:outline-hidden"
               />
@@ -764,7 +772,7 @@ export default function EditorPage({
             <input
               type="text"
               value={draft.description}
-              onChange={(e) => setDraft({ ...draft, description: e.target.value })}
+              onChange={(e) => setDraft({ ...draft, description: e.target.value, isSample: false })}
               placeholder="Contoh: Bab 3 - Kosakata Perlengkapan Sekolah Kelas 7..."
               className="w-full text-xs text-stone-700 bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1.5 focus:outline-[#00B4D8] focus:bg-white"
             />
@@ -777,8 +785,8 @@ export default function EditorPage({
                 theme={draft.theme}
                 settings={draft.settings}
                 templateType={draft.templateType}
-                onChangeTheme={(newTheme) => setDraft((prev) => ({ ...prev, theme: newTheme }))}
-                onChangeSettings={(newSettings) => setDraft((prev) => ({ ...prev, settings: newSettings }))}
+                onChangeTheme={(newTheme) => setDraft((prev) => ({ ...prev, theme: newTheme, isSample: false }))}
+                onChangeSettings={(newSettings) => setDraft((prev) => ({ ...prev, settings: newSettings, isSample: false }))}
               />
             </div>
           )}
@@ -810,7 +818,7 @@ export default function EditorPage({
                 onOpenAiAssistant={() => setShowAiModal(true)}
                 aiEnabled={aiEnabled}
                 onUpdateSettings={(newSettings: DraftSettings) =>
-                  setDraft((prev) => ({ ...prev, settings: newSettings }))
+                  setDraft((prev) => ({ ...prev, settings: newSettings, isSample: false }))
                 }
               />
             </Suspense>

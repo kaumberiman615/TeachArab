@@ -806,7 +806,7 @@ export default function MediaManager({
                 </button>
               )}
             </div>
-            <p className="font-mono text-[10px] text-stone-700 truncate">
+            <p className="text-[10px] text-stone-700 truncate">
               {lastDiagnosticError || 'Tidak ada error (Sistem normal)'}
             </p>
           </div>

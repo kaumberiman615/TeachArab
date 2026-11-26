@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { ReadingSentence, ThemeConfig, DraftSettings, MediaItem } from '../../types';
 import { getMediaUrl } from '../../utils/media';
 import { removeHarakat, speakArabic } from '../../utils/arabic';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   VolumeX,
@@ -37,13 +38,6 @@ export default function ReadingPlayer({
   const [fontSizeDelta, setFontSizeDelta] = useState(0); // -2, -1, 0, 1, 2, 3
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const filterText = (text: string) => {
     if (!text) return '';
@@ -268,8 +262,9 @@ export default function ReadingPlayer({
 
                 {/* Arabic Text */}
                 <div
-                  className={`flex-1 text-right font-black text-playful-navy leading-loose ${fontClass}`}
+                  className="flex-1 text-right font-black text-playful-navy leading-loose font-arab"
                   dir="rtl"
+                  lang="ar"
                   style={{ fontSize: `${currentRem}rem` }}
                 >
                   {filterText(sentence.arabic)}
@@ -292,7 +287,7 @@ export default function ReadingPlayer({
 
                 {isTranslated && (
                   <div className="text-playful-navy font-bold text-xs sm:text-sm italic animate-in fade-in pl-2">
-                    {sentence.translation}
+                    <MixedArabicText text={sentence.translation} />
                   </div>
                 )}
               </div>

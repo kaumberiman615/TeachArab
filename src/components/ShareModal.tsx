@@ -167,7 +167,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                   type="text"
                   readOnly
                   value={publicUrl}
-                  className="w-full text-xs font-mono bg-stone-100 text-[#0A254D] border-2 border-stone-200 rounded-2xl px-3.5 py-3 select-all focus:outline-hidden font-medium"
+                  className="w-full text-xs bg-stone-100 text-[#0A254D] border-2 border-stone-200 rounded-2xl px-3.5 py-3 select-all focus:outline-hidden font-medium"
                 />
                 <button
                   type="button"

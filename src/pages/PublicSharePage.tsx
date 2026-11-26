@@ -5,6 +5,7 @@ import { getTemplateOrNull } from '../templates/registry';
 import { AlertCircle, Maximize2, Minimize2, Sparkles, Home, Loader2 } from 'lucide-react';
 import Logo, { LogoIcon } from '../components/Logo';
 import ErrorBoundary from '../components/ErrorBoundary';
+import { resolveArabicFontFamily } from '../utils/arabic';
 
 interface PublicSharePageProps {
   shareId: string;
@@ -100,7 +101,7 @@ export default function PublicSharePage({ shareId, onNavigate }: PublicSharePage
           </div>
           <h2 className="text-2xl font-black text-navy-deep mb-2">Template Tidak Ditemukan</h2>
           <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-6 font-medium">
-            Format materi ini (<code className="bg-stone-100 px-1.5 py-0.5 rounded font-mono font-bold text-navy-deep">{project.templateType}</code>) tidak terdaftar dalam Teach Arab.
+            Format materi ini (<code className="bg-stone-100 px-1.5 py-0.5 rounded font-bold text-navy-deep">{project.templateType}</code>) tidak terdaftar dalam Teach Arab.
           </p>
           <button
             type="button"
@@ -136,7 +137,10 @@ export default function PublicSharePage({ shareId, onNavigate }: PublicSharePage
   const isMateri = templateDef.category === 'materi';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-stone-100 flex flex-col text-navy-deep">
+    <div
+      className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-stone-100 flex flex-col text-navy-deep"
+      style={{ '--font-arab': resolveArabicFontFamily(project.content?.theme?.fontFamily) } as React.CSSProperties}
+    >
       {/* Student App Bar */}
       <header className="bg-white/95 backdrop-blur-md border-b-2 border-stone-200 px-4 sm:px-6 py-2.5 flex items-center justify-between sticky top-0 z-40 shadow-xs">
         <div className="flex items-center gap-3 overflow-hidden">

@@ -1,4 +1,5 @@
 import { Draft, DraftSummary } from '../types';
+import { CURRENT_SEED_VERSION, getTemplateOrNull } from '../templates/registry';
 
 const DB_NAME = 'teach_arab_db';
 const DB_VERSION = 1;
@@ -133,6 +134,63 @@ export async function saveDraft(draft: Draft): Promise<SaveDraftResult> {
   }
 }
 
+function refreshOutdatedSampleDraft(draft: Draft): Draft | null {
+  if (draft.isSample !== true) return null;
+  const currentVersion = draft.seedVersion ?? 0;
+  if (currentVersion >= CURRENT_SEED_VERSION) return null;
+
+  const templateDef = getTemplateOrNull(draft.templateType);
+  if (!templateDef) return null;
+
+  const freshSample = templateDef.createDefaultDraft();
+  return {
+    ...freshSample,
+    id: draft.id,
+    createdAt: draft.createdAt || freshSample.createdAt,
+    updatedAt: Date.now(),
+    isSample: true,
+    seedVersion: CURRENT_SEED_VERSION,
+  };
+}
+
+let hasMigratedSamples = false;
+
+export async function migrateSampleDraftsIfNeeded(): Promise<void> {
+  if (hasMigratedSamples) return;
+  hasMigratedSamples = true;
+
+  try {
+    const db = await openDB();
+    const drafts: Draft[] = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      } catch {
+        resolve([]);
+      }
+    });
+
+    for (const d of drafts) {
+      const upgraded = refreshOutdatedSampleDraft(d);
+      if (upgraded) {
+        await saveDraft(upgraded);
+      }
+    }
+  } catch {
+    // Fallback: check in-memory store
+  }
+
+  for (const [id, d] of memoryDraftsStore.entries()) {
+    const upgraded = refreshOutdatedSampleDraft(d);
+    if (upgraded) {
+      memoryDraftsStore.set(id, upgraded);
+    }
+  }
+}
+
 export async function getDraft(id: string): Promise<Draft | null> {
   try {
     const db = await openDB();
@@ -157,6 +215,11 @@ export async function getDraft(id: string): Promise<Draft | null> {
     });
 
     if (idbResult) {
+      const upgraded = refreshOutdatedSampleDraft(idbResult);
+      if (upgraded) {
+        await saveDraft(upgraded);
+        return upgraded;
+      }
       memoryDraftsStore.set(id, idbResult);
       return idbResult;
     }
@@ -168,7 +231,15 @@ export async function getDraft(id: string): Promise<Draft | null> {
   }
 
   // Fallback to in-memory store
-  return memoryDraftsStore.get(id) || null;
+  const memDraft = memoryDraftsStore.get(id) || null;
+  if (memDraft) {
+    const upgraded = refreshOutdatedSampleDraft(memDraft);
+    if (upgraded) {
+      memoryDraftsStore.set(id, upgraded);
+      return upgraded;
+    }
+  }
+  return memDraft;
 }
 
 export async function getAllDrafts(): Promise<DraftSummary[]> {
@@ -188,7 +259,12 @@ export async function getAllDrafts(): Promise<DraftSummary[]> {
       }
     });
 
-    for (const d of drafts) {
+    for (const rawDraft of drafts) {
+      const upgraded = refreshOutdatedSampleDraft(rawDraft);
+      const d = upgraded || rawDraft;
+      if (upgraded) {
+        await saveDraft(upgraded);
+      }
       mapSummaries.set(d.id, {
         id: d.id,
         title: d.title || 'Draf Tanpa Judul',
@@ -205,8 +281,13 @@ export async function getAllDrafts(): Promise<DraftSummary[]> {
   }
 
   // Also include drafts stored in memory
-  for (const [id, d] of memoryDraftsStore.entries()) {
+  for (const [id, rawDraft] of memoryDraftsStore.entries()) {
     if (!mapSummaries.has(id)) {
+      const upgraded = refreshOutdatedSampleDraft(rawDraft);
+      const d = upgraded || rawDraft;
+      if (upgraded) {
+        memoryDraftsStore.set(id, upgraded);
+      }
       mapSummaries.set(id, {
         id: d.id,
         title: d.title || 'Draf Tanpa Judul',
@@ -258,6 +339,8 @@ export async function duplicateDraft(id: string): Promise<Draft> {
     title: `${original.title} (Salinan)`,
     createdAt: Date.now(),
     updatedAt: Date.now(),
+    isSample: false,
+    seedVersion: undefined,
   };
 
   await saveDraft(duplicate);

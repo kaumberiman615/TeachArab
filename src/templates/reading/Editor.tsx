@@ -37,13 +37,6 @@ export default function ReadingEditor({
   onOpenQuickInput,
   onUpdateSettings,
 }: ReadingEditorProps) {
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
-
   const handleAddItem = () => {
     onUpdateItems([...items, createEmptySentence()]);
   };
@@ -243,10 +236,11 @@ export default function ReadingEditor({
               <textarea
                 rows={2}
                 dir="rtl"
+                lang="ar"
                 value={sentence.arabic}
                 onChange={(e) => handleChangeField(index, 'arabic', e.target.value)}
                 placeholder="Tulis kalimat dalam bahasa Arab dengan harakat yang jelas..."
-                className={`w-full px-4 py-3 bg-white border-2 border-stone-300 rounded-2xl text-2xl sm:text-3xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden text-right leading-[2.2] resize-y ${fontClass}`}
+                className="w-full px-4 py-3 bg-white border-2 border-stone-300 rounded-2xl text-2xl sm:text-3xl font-bold text-[#0A254D] focus:border-[#0A254D] focus:outline-hidden text-right leading-[2.2] resize-y font-arab"
               />
             </div>
 

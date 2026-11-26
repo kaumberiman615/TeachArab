@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { WheelEntry, MediaItem, ThemeConfig, DraftSettings } from '../../types';
-import { speakArabic, removeHarakat } from '../../utils/arabic';
+import { speakArabic, removeHarakat, hasArabicScript, UI_FONT_STACK, resolveArabicFontFamily } from '../../utils/arabic';
 import { soundManager } from '../../utils/sound';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   VolumeX,
@@ -75,19 +76,16 @@ export default function WheelPlayer({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showResultModal]);
 
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'Amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'Scheherazade New'
-      : 'Noto Naskh Arabic';
-
   // Draw wheel on canvas
   const drawWheel = (angle: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+
+    const computedStyles = getComputedStyle(canvas);
+    const uiFont = computedStyles.getPropertyValue('--font-ui').trim() || UI_FONT_STACK;
+    const arabFont = computedStyles.getPropertyValue('--font-arab').trim() || resolveArabicFontFamily(theme.fontFamily);
 
     const width = canvas.width;
     const height = canvas.height;
@@ -108,7 +106,7 @@ export default function WheelPlayer({
       ctx.stroke();
 
       ctx.fillStyle = '#78716c';
-      ctx.font = 'bold 16px sans-serif';
+      ctx.font = `bold 16px ${uiFont}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('Semua entri telah selesai!', centerX, centerY);
@@ -148,20 +146,21 @@ export default function WheelPlayer({
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#ffffff';
 
+      const rawText = theme.showHarakat ? entry.text : removeHarakat(entry.text);
+      // Truncate based on slice width
+      const maxChars = numSlices > 24 ? 13 : numSlices > 18 ? 17 : 22;
+      const textToRender = rawText.length > maxChars ? rawText.substring(0, maxChars - 2) + '...' : rawText;
+
       // Font size adjusted by slice count for crisp 30-entry rendering
       const fontSize = numSlices > 24 ? 10 : numSlices > 18 ? 12 : numSlices > 12 ? 14 : 16;
-      ctx.font = `bold ${fontSize}px "${fontClass}", sans-serif`;
+      const sliceFont = hasArabicScript(textToRender) ? arabFont : uiFont;
+      ctx.font = `bold ${fontSize}px ${sliceFont}`;
 
       // Shadow for readability (lightweight shadow for smooth 60fps on mid-range phones)
       ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
       ctx.shadowBlur = numSlices > 24 ? 1 : 4;
       ctx.shadowOffsetX = 1;
       ctx.shadowOffsetY = 1;
-
-      const rawText = theme.showHarakat ? entry.text : removeHarakat(entry.text);
-      // Truncate based on slice width
-      const maxChars = numSlices > 24 ? 13 : numSlices > 18 ? 17 : 22;
-      const textToRender = rawText.length > maxChars ? rawText.substring(0, maxChars - 2) + '...' : rawText;
 
       ctx.fillText(textToRender, radius - 16, 0);
       ctx.restore();
@@ -187,7 +186,7 @@ export default function WheelPlayer({
 
     // Center text/icon
     ctx.fillStyle = '#FED034';
-    ctx.font = 'bold 16px sans-serif';
+    ctx.font = `bold 16px ${uiFont}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('★', centerX, centerY);
@@ -416,7 +415,7 @@ export default function WheelPlayer({
                 <History className="w-4 h-4 text-[#0A254D]" />
                 <span>Riwayat Terpilih</span>
               </span>
-              <span className="text-[10px] text-stone-400 font-mono">{history.length} kali</span>
+              <span className="text-[10px] text-stone-400 font-ui">{history.length} kali</span>
             </div>
 
             {history.length === 0 ? (
@@ -434,10 +433,10 @@ export default function WheelPlayer({
                       {idx + 1}
                     </span>
                     <span
-                      dir="rtl"
-                      className="font-bold text-stone-900 truncate flex-1 text-right font-amiri text-sm"
+                      dir="auto"
+                      className="font-bold text-stone-900 truncate flex-1 text-right text-sm"
                     >
-                      {item.text}
+                      <MixedArabicText text={item.text} />
                     </span>
                   </div>
                 ))}
@@ -495,10 +494,10 @@ export default function WheelPlayer({
 
               {/* Big Result Text */}
               <div
-                dir="rtl"
-                className={`text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 mt-4 leading-relaxed font-amiri`}
+                dir="auto"
+                className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 mt-4 leading-relaxed"
               >
-                {theme.showHarakat ? selectedEntry.text : removeHarakat(selectedEntry.text)}
+                <MixedArabicText text={theme.showHarakat ? selectedEntry.text : removeHarakat(selectedEntry.text)} />
               </div>
             </div>
 
@@ -517,7 +516,7 @@ export default function WheelPlayer({
                 ) : (
                   <div className="p-3.5 bg-indigo-50 border border-indigo-200 rounded-xl text-left text-xs text-indigo-950 animate-in fade-in">
                     <strong className="block text-indigo-900 mb-1">Kunci / Penjelasan:</strong>
-                    {selectedEntry.answerOrExplanation}
+                    <MixedArabicText text={selectedEntry.answerOrExplanation} />
                   </div>
                 )}
               </div>

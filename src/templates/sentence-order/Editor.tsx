@@ -83,13 +83,6 @@ export default function SentenceOrderEditor({
     }
   };
 
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
-
   return (
     <div className="space-y-6">
       {/* Settings Card */}
@@ -258,10 +251,11 @@ export default function SentenceOrderEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     value={item.sentenceArabic}
                     onChange={(e) => updateItem(idx, { sentenceArabic: e.target.value })}
                     placeholder="ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ / إِلَى الْمَدْرَسَةِ ذَهَبَ أَحْمَدُ"
-                    className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] ${fontClass}`}
+                    className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden text-[#0A254D] font-arab"
                   />
 
                   {/* Word breakdown preview */}
@@ -272,7 +266,8 @@ export default function SentenceOrderEditor({
                         {words.map((word, wIdx) => (
                           <span
                             key={wIdx}
-                            className={`px-3 py-1 bg-[#FFE4EE] text-[#0A254D] border border-pink-200 rounded-xl text-sm font-bold ${fontClass}`}
+                            lang="ar"
+                            className="px-3 py-1 bg-[#FFE4EE] text-[#0A254D] border border-pink-200 rounded-xl text-sm font-bold font-arab"
                           >
                             {word}
                           </span>

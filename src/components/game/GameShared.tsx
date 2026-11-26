@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { LogoIcon } from '../Logo';
+import MixedArabicText from '../MixedArabicText';
 
 /* =========================================================================
    1. GAME START SCREEN
@@ -71,11 +72,11 @@ export const GameStartScreen: React.FC<GameStartScreenProps> = ({
       </span>
 
       <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-navy-deep tracking-tight mb-3">
-        {title}
+        <MixedArabicText text={title} />
       </h2>
 
       <p className="text-sm sm:text-base text-stone-600 max-w-lg mx-auto leading-relaxed mb-6 font-medium">
-        {description}
+        <MixedArabicText text={description} />
       </p>
 
       {/* Rules / Configuration Chips */}
@@ -365,17 +366,17 @@ export const GameFeedbackBanner: React.FC<GameFeedbackBannerProps> = ({
           )}
         </div>
 
-        {message && <p className="text-xs font-semibold text-stone-600 mt-1">{message}</p>}
+        {message && <p className="text-xs font-semibold text-stone-600 mt-1"><MixedArabicText text={message} /></p>}
 
         {!isCorrect && correctAnswerText && (
           <p className="text-xs sm:text-sm font-bold text-rose-900 mt-1">
-            Kunci Jawaban: <span className="underline">{correctAnswerText}</span>
+            Kunci Jawaban: <span className="underline"><MixedArabicText text={correctAnswerText} /></span>
           </p>
         )}
 
         {explanation && (
           <p className="text-xs text-stone-600 mt-1 max-w-xl">
-            <strong>Penjelasan:</strong> {explanation}
+            <strong>Penjelasan:</strong> <MixedArabicText text={explanation} />
           </p>
         )}
       </div>

@@ -91,13 +91,6 @@ export default function TrueFalseEditor({
     updateItem(index, { statementArabic: removeHarakat(current) });
   };
 
-  const fontClass =
-    theme.fontFamily === 'Amiri'
-      ? 'font-amiri'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-naskh';
-
   return (
     <div className="space-y-6">
       {/* Settings Bar */}
@@ -339,10 +332,11 @@ export default function TrueFalseEditor({
                   <input
                     type="text"
                     dir="rtl"
+                    lang="ar"
                     value={item.statementArabic}
                     onChange={(e) => updateItem(idx, { statementArabic: e.target.value })}
                     placeholder="كَتَبَ التِّلْمِيذُ الدَّرْسَ..."
-                    className={`w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden ${fontClass}`}
+                    className="w-full px-4 py-3 text-2xl sm:text-3xl leading-[2.2] font-bold bg-white border-2 border-stone-300 rounded-2xl focus:border-[#0A254D] focus:outline-hidden font-arab"
                   />
                 </div>
 
@@ -377,7 +371,7 @@ export default function TrueFalseEditor({
                       }`}
                     >
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>BENAR (صَحِيح)</span>
+                      <span>BENAR (<span lang="ar" dir="rtl" className="font-arab">صَحِيح</span>)</span>
                     </button>
 
                     <button
@@ -390,7 +384,7 @@ export default function TrueFalseEditor({
                       }`}
                     >
                       <XCircle className="w-4 h-4" />
-                      <span>SALAH (خَطَأ)</span>
+                      <span>SALAH (<span lang="ar" dir="rtl" className="font-arab">خَطَأ</span>)</span>
                     </button>
                   </div>
                 </div>

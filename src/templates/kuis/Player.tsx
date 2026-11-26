@@ -4,6 +4,7 @@ import { speakArabic, removeHarakat } from '../../utils/arabic';
 import { soundManager } from '../../utils/sound';
 import { normalizeQuizChoices } from './schema';
 import { getMediaUrl } from '../../utils/media';
+import MixedArabicText from '../../components/MixedArabicText';
 import {
   Volume2,
   Trophy,
@@ -121,13 +122,6 @@ export default function QuizPlayer({
     questionArabic: '',
     choices: [],
   };
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   // Timer countdown
   useEffect(() => {
@@ -339,7 +333,9 @@ export default function QuizPlayer({
 
         {currentQuestion.questionArabic && (
           <div
-            className={`arabic-text ${fontClass} text-3xl sm:text-4xl md:text-5xl font-black text-navy-deep leading-relaxed`}
+            lang="ar"
+            dir="rtl"
+            className="arabic-text font-arab text-3xl sm:text-4xl md:text-5xl font-black text-navy-deep leading-relaxed"
           >
             {displayArabicQuestion}
           </div>
@@ -347,7 +343,7 @@ export default function QuizPlayer({
 
         {currentQuestion.questionIndo && (
           <div className="text-base sm:text-xl font-bold text-stone-700 mt-3">
-            {currentQuestion.questionIndo}
+            <MixedArabicText text={currentQuestion.questionIndo} />
           </div>
         )}
 
@@ -441,11 +437,14 @@ export default function QuizPlayer({
                 <span
                   className={`${
                     isChoiceArabic
-                      ? `${fontClass} arabic-text text-2xl font-bold leading-loose text-navy-deep`
+                      ? 'text-2xl font-bold leading-loose text-navy-deep'
                       : 'text-base sm:text-lg font-bold'
                   }`}
                 >
-                  {theme.showHarakat ? choice.text : removeHarakat(choice.text)}
+                  <MixedArabicText
+                    text={theme.showHarakat ? choice.text : removeHarakat(choice.text)}
+                    className={isChoiceArabic ? 'arabic-text' : ''}
+                  />
                 </span>
               </div>
 

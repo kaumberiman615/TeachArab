@@ -5,6 +5,7 @@ import { soundManager } from '../../utils/sound';
 import { Volume2, ChevronLeft, ChevronRight, Shuffle, RotateCcw, Maximize2, Minimize2, Eye, EyeOff } from 'lucide-react';
 
 import { getMediaUrl } from '../../utils/media';
+import MixedArabicText from '../../components/MixedArabicText';
 
 interface FlashcardPlayerProps {
   items: FlashcardItem[];
@@ -30,13 +31,6 @@ export default function FlashcardPlayer({
     setShowHarakat(theme.showHarakat);
     setShowLatin(theme.showLatin);
   }, [theme.showHarakat, theme.showLatin]);
-
-  const fontClass =
-    theme.fontFamily === 'Noto Naskh Arabic'
-      ? 'font-noto'
-      : theme.fontFamily === 'Scheherazade New'
-      ? 'font-scheherazade'
-      : 'font-amiri';
 
   const fontSizeClass =
     theme.fontSize === 'normal'
@@ -229,7 +223,9 @@ export default function FlashcardPlayer({
               )}
 
               <div
-                className={`arabic-text ${fontClass} ${fontSizeClass} font-black text-navy-deep leading-relaxed`}
+                lang="ar"
+                dir="rtl"
+                className={`arabic-text font-arab ${fontSizeClass} font-black text-navy-deep leading-relaxed`}
               >
                 {textToDisplay}
               </div>
@@ -278,17 +274,19 @@ export default function FlashcardPlayer({
 
             <div className="flex-1 flex flex-col items-center justify-center my-auto">
               <div className="text-3xl sm:text-4xl md:text-5xl font-black text-navy-deep mb-2">
-                {currentItem.meaning}
+                <MixedArabicText text={currentItem.meaning} />
               </div>
 
               {currentItem.notes && (
                 <div className="mt-3 p-3.5 bg-white/95 border border-cyan-bubble/20 rounded-2xl max-w-md text-xs sm:text-sm text-stone-700 shadow-xs font-medium">
-                  {currentItem.notes}
+                  <MixedArabicText text={currentItem.notes} />
                 </div>
               )}
 
               <div
-                className={`arabic-text ${fontClass} text-2xl text-cyan-bubble font-bold mt-4`}
+                lang="ar"
+                dir="rtl"
+                className="arabic-text font-arab text-2xl text-cyan-bubble font-bold mt-4"
               >
                 {textToDisplay}
               </div>
